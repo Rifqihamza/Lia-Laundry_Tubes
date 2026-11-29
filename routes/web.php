@@ -16,3 +16,15 @@ Route::get('/nota/{order}/pdf', function (Order $order) {
 
     return $pdf->stream("Nota-{$order->invoice_code}.pdf");
 })->name('nota.pdf');
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', fn() => view('admin.dashboard'))->name('dashboard');
+});
+
+Route::middleware(['auth', 'role:cashier'])->prefix('cashier')->name('cashier.')->group(function () {
+    Route::get('/dashboard', fn() => view('cashier.dashboard'))->name('dashboard');
+});
+
+Route::middleware(['auth', 'role:employee'])->prefix('employee')->name('employee.')->group(function () {
+    Route::get('/dashboard', fn() => view('employee.dashboard'))->name('dashboard');
+});
