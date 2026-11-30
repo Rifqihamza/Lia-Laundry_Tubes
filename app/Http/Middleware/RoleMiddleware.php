@@ -24,7 +24,7 @@ class RoleMiddleware
             return redirect()->route('login');
         }
 
-        if (!in_array(!Auth::user()->role, $roles)) {
+        if (!in_array(Auth::user()->role, $roles)) {
             if ($request->is('api/*') || $request->expectsJson()) {
                 return response()->json([
                     'status' => 'error',

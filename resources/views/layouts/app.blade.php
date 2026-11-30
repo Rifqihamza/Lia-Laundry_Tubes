@@ -61,7 +61,7 @@
         </nav>
     @endif
     <script src="{{ asset('js/api.js') }}"></script>
-    @stack('script')
+    @stack('scripts')
 </body>
 
 </html>

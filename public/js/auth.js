@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnSubmit.disabled = true;
         btnSubmit.textContent = 'Processing...';
 
-        const res = await apiFetch('/auth/login', {
+        const res = await fetchApi('/auth/login', {
             method: 'POST',
             body: JSON.stringify({
                 email: document.getElementById('email').value,

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Masuk — Lia Laundry {$query->user()->role}')
+@section('title', 'Masuk — Lia Laundry')
 
 @section('content')
     <div class=" mt-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
@@ -9,6 +9,7 @@
             <p class="text-slate-600 mt-1">Silakan masuk menggunakan akun staf atau pemilik</p>
         </div>
 
+        <div id="login-error" class="hidden mt-3 text-red-600 text-sm font-semibold"></div>
         <form id="login-form" class="space-y-5">
             <div>
                 <label for="email" class="block font-bold text-slate-800 mb-2">Email</label>
@@ -23,7 +24,7 @@
             </div>
 
             <button type="submit" id="btn-submit"
-                class="w-full min-h-13.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-lg rounded-xl shadow">
+                class="w-full h-full px-4 py-2 cursor-pointer bg-blue-700 hover:bg-blue-800 text-white font-bold text-lg rounded-xl shadow">
                 Sign In
             </button>
         </form>

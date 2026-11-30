@@ -40,6 +40,8 @@ class AuthApiController extends Controller
 
         $token = $user->createToken('lia-laundry-token')->plainTextToken;
 
+        Auth::login($user);
+
         return $this->successResponse([
             'token' => $token,
             'token_type' => 'Bearer',

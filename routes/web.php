@@ -29,8 +29,8 @@ Route::get('preview-nota', function (Request $request) {
         'weight_kg'      => 4.5,
         'total_price'    => 31500,
         'payment_method' => $request->query('method', 'cash'),
-        'payment_status' => $request->query('paid', 'paid'),         // ?paid=unpaid atau ?paid=paid
-        'laundry_status' => $request->query('status', 'processing'), // ?status=queued|processing|completed|picked_up
+        'payment_status' => $request->query('paid', 'paid'),
+        'laundry_status' => $request->query('status', 'processing'),
     ]);
 
     $order->id = $realId;
