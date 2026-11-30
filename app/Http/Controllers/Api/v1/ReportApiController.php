@@ -4,12 +4,16 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\ReportService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportApiController extends Controller
 {
+
+    public function __construct(private ReportService $reportService) {}
+
     public function summary(Request $request): JsonResponse
     {
         $targetDate = $request->query('date', now()->toDateString());
@@ -42,46 +46,26 @@ class ReportApiController extends Controller
         $startDate = $request->query('start_date', now()->startOfMonth()->toDateString());
         $endDate = $request->query('end_date', now()->toDateString());
 
-        $query = Order::with(['customer:id,name,phone', 'service:id,service_name', 'cashier:id,name'])
-            ->whereDate('created_at', '>=', $startDate)
-            ->whereDate('created_at', '<=', $endDate)
-            ->latest();
+        $report = $this->reportService->getPeriodReport(
+            $startDate,
+            $endDate,
+            $request->query('payment_status')
+        );
+        $report['export_csv_url'] = url("/api/v1/reports/export-csv?start_date={$startDate}&end_date={$endDate}");
 
-        if ($request->filled('payment_status')) {
-            $query->where('payment_status', $request->payment_status);
-        }
-
-        $orders = $query->get();
-
-        return $this->successResponse([
-            'period' => ['start_date' => $startDate, 'end_date' => $endDate],
-            'summary' => [
-                'total_transactions' => $orders->count(),
-                'total_weight_kg' => (float) $orders->sum('weight_kg'),
-                'total_paid' => (float) $orders->where('payment_status', 'paid')->sum('total_price'),
-                'total_unpaid' => (float) $orders->where('payment_status', 'unpaid')->sum('total_price'),
-            ],
-            'export_csv_url' => url("/api/v1/reports/export-csv?start_date={$startDate}&end_date={$endDate}"),
-            'transactions' => $orders,
-        ], 'Laporan transaksi berhasil dimuat.');
+        return $this->successResponse($report, 'Laporan transaksi berhasil dimuat.');
     }
 
     public function exportCsv(Request $request): StreamedResponse
     {
         $startDate = $request->query('start_date', now()->startOfMonth()->toDateString());
         $endDate = $request->query('end_date', now()->toDateString());
-
-        $orders = Order::with(['customer', 'service', 'cashier'])
-            ->whereDate('created_at', '>=', $startDate)
-            ->whereDate('created_at', '<=', $endDate)
-            ->latest()
-            ->get();
+        $report = $this->reportService->getPeriodReport($startDate, $endDate);
 
         $filename = "Laporan-Lia-Laundry-{$startDate}-sd-{$endDate}.csv";
 
-        return response()->streamDownload(function () use ($orders) {
+        return response()->streamDownload(function () use ($report) {
             $handle = fopen('php://output', 'w');
-            // Tambahkan UTF-8 BOM agar rapi dibuka di Microsoft Excel
             fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
 
             fputcsv($handle, [
@@ -98,7 +82,7 @@ class ReportApiController extends Controller
                 'Kasir',
             ]);
 
-            foreach ($orders as $o) {
+            foreach ($report['transactions'] as $o) {
                 fputcsv($handle, [
                     $o->invoice_code,
                     $o->created_at->format('Y-m-d H:i'),
