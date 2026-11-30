@@ -9,15 +9,12 @@ async function fetchApi(endpoint, opt = {}) {
         ...(opt.headers || {})
     }
 
-    const csrf = document.querySelector('meta[name="csrf-token"]')?.content
-    if (csrf) headers['X-CSRF-TOKEN'] = csrf
-
     if (token) {
         headers['Authorization'] = `Bearer ${token}`
     }
 
     try {
-        const response = await fetch(`${API_base}${endpoint}`, {
+        const response = await fetch(`${API_BASE}${endpoint}`, {
             ...opt,
             headers,
         })
@@ -40,7 +37,7 @@ async function fetchApi(endpoint, opt = {}) {
             status: response.status,
             message: result.message || '',
             data: result.data ?? null,
-            errors: result.errors ?? null
+            erros: result.errors ?? null
         }
     } catch (error) {
         return {

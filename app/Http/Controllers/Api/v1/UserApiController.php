@@ -41,7 +41,7 @@ class UserApiController extends Controller
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:100|unique:users,email',
             'password' => 'required|string|min:6',
-            'role' => 'required|in:admin,cashier,employee',
+            'role' => 'required|in:admin,kasir,karyawan',
             'phone' => 'nullable|string|max:20',
             'is_active' => 'nullable|boolean',
         ]);
