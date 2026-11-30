@@ -10,7 +10,6 @@ use App\Services\OrderService;
 use App\Services\WaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Models\LaundryService;
 
 class OrderApiController extends Controller
 {
@@ -18,20 +17,44 @@ class OrderApiController extends Controller
         private OrderService $orderService,
         private WaService $waService
     ) {}
-
-    public function searchCustomers(Request $request): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        $keyword = $request->query('q', '');
+        $query = Order::with(['customer', 'service', 'cashier:id,name', 'employee:id,name', 'waLogs'])
+            ->latest();
 
-        $customers = Customer::where('name', 'like', "%{$keyword}%")
-            ->orWhere('phone', 'like', "%{$keyword}%")
-            ->limit(10)
-            ->get(['id', 'name', 'phone']);
+        // Filter khusus layar Karyawan (menampilkan queued + processing sekaligus)
+        if ($request->boolean('active_production')) {
+            $query->whereIn('laundry_status', ['queued', 'processing']);
+        } elseif ($request->filled('laundry_status')) {
+            $query->where('laundry_status', $request->laundry_status);
+        }
 
-        return response()->json([
-            'status' => 'success',
-            'data' => $customers,
-        ]);
+        if ($request->filled('payment_status')) {
+            $query->where('payment_status', $request->payment_status);
+        }
+
+        if ($request->filled('date')) {
+            $query->whereDate('created_at', $request->date);
+        }
+
+        if ($request->filled('q')) {
+            $keyword = $request->q;
+            $query->where(function ($q) use ($keyword) {
+                $q->where('invoice_code', 'like', "%{$keyword}%")
+                    ->orWhereHas('customer', function ($sub) use ($keyword) {
+                        $sub->where('name', 'like', "%{$keyword}%")
+                            ->orWhere('phone', 'like', "%{$keyword}%");
+                    });
+            });
+        }
+
+        $orders = $query->limit(50)->get()->map(function ($order) {
+            $order->pdf_url = url("/nota/{$order->id}/pdf");
+            $order->public_nota_url = url("/nota/{$order->id}");
+            return $order;
+        });
+
+        return $this->successResponse($orders, 'Daftar order berhasil diambil.');
     }
 
     public function calculate(Request $request): JsonResponse
@@ -46,10 +69,7 @@ class OrderApiController extends Controller
             (float) $validated['weight_kg']
         );
 
-        return response()->json([
-            'status' => 'success',
-            'data' => $result,
-        ]);
+        return $this->successResponse($result, 'Kalkulasi harga berhasil.');
     }
 
     public function store(Request $request): JsonResponse
@@ -66,7 +86,7 @@ class OrderApiController extends Controller
         ]);
 
         if (empty($validated['customer_id'])) {
-            $phone = preg_replace('/^0/', '62', trim($validated['customer_phone']));
+            $phone = $this->normalizePhone($validated['customer_phone']);
             $customer = Customer::firstOrCreate(
                 ['phone' => $phone],
                 ['name' => $validated['customer_name']]
@@ -81,9 +101,9 @@ class OrderApiController extends Controller
             (float) $validated['weight_kg']
         );
 
-        $kasirId = $validated['confirmed_by']
+        $cashierId = $validated['confirmed_by']
             ?? $request->user()?->id
-            ?? User::where('role', 'kasir')->firstOrFail()->id;
+            ?? User::where('role', 'cashier')->firstOrFail()->id;
 
         $order = Order::create([
             'invoice_code' => $this->orderService->generateInvoiceCode(),
@@ -94,20 +114,27 @@ class OrderApiController extends Controller
             'payment_method' => $validated['payment_method'],
             'payment_status' => $validated['payment_status'],
             'laundry_status' => 'queued',
-            'confirmed_by' => $kasirId,
+            'confirmed_by' => $cashierId,
         ]);
 
         $order->load(['customer', 'service']);
-
         $waLog = $this->waService->sendReceipt($order);
 
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Order berhasil dicatat dan nota dikirim ke WhatsApp.',
+        return $this->successResponse([
+            'order' => $order,
             'pdf_url' => url("/nota/{$order->id}/pdf"),
-            'wa_status' => $waLog->status,
-            'data' => $order,
-        ], 201);
+            'public_nota_url' => url("/nota/{$order->id}"),
+            'wa_log' => $waLog,
+        ], 'Order berhasil dicatat dan nota digital dikirim ke WhatsApp.', 201);
+    }
+
+    public function show(Order $order): JsonResponse
+    {
+        $order->load(['customer', 'service', 'cashier:id,name', 'employee:id,name', 'waLogs']);
+        $order->pdf_url = url("/nota/{$order->id}/pdf");
+        $order->public_nota_url = url("/nota/{$order->id}");
+
+        return $this->successResponse($order, 'Detail order ditemukan.');
     }
 
     public function updateStatus(Request $request, Order $order): JsonResponse
@@ -127,8 +154,9 @@ class OrderApiController extends Controller
         if (!empty($validated['payment_method'])) {
             $order->payment_method = $validated['payment_method'];
         }
-        if (!empty($validated['processed_by'])) {
-            $order->processed_by = $validated['processed_by'];
+
+        if (in_array($validated['laundry_status'], ['processing', 'completed'])) {
+            $order->processed_by = $validated['processed_by'] ?? $request->user()?->id ?? $order->processed_by;
         }
 
         if ($validated['laundry_status'] === 'completed') {
@@ -141,65 +169,15 @@ class OrderApiController extends Controller
         $order->save();
         $order->load(['customer', 'service']);
 
-        $waStatus = null;
+        $waLog = null;
         if ($validated['laundry_status'] === 'completed') {
             $waLog = $this->waService->sendCompletedNotification($order);
-            $waStatus = $waLog->status;
         }
 
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Status cucian berhasil diperbarui.',
-            'wa_status' => $waStatus,
-            'data' => $order,
-        ]);
-    }
-
-    public function trackStatus(Order $order): JsonResponse
-    {
-        return response()->json([
-            'status' => 'success',
-            'data' => [
-                'invoice_code' => $order->invoice_code,
-                'customer_name' => $order->customer->name,
-                'service_name' => $order->service->service_name,
-                'weight_kg' => $order->weight_kg,
-                'total_price' => $order->total_price,
-                'payment_status' => $order->payment_status,
-                'laundry_status' => $order->laundry_status,
-                'pdf_url' => url("/nota/{$order->id}/pdf"),
-                'updated_at' => $order->updated_at->toDateTimeString(),
-            ],
-        ]);
-    }
-
-    public function index(Request $request): JsonResponse
-    {
-        $query = Order::with(['customer', 'service', 'waLogs'])->latest();
-
-        if ($request->filled('laundry_status')) {
-            $query->where('laundry_status', $request->laundry_status);
-        }
-
-        if ($request->filled('payment_status')) {
-            $query->where('payment_status', $request->payment_status);
-        }
-
-        if ($request->filled('q')) {
-            $keyword = $request->q;
-            $query->where(function ($q) use ($keyword) {
-                $q->where('invoice_code', 'like', "%{$keyword}%")
-                    ->orWhereHas('customer', function ($sub) use ($keyword) {
-                        $sub->where('name', 'like', "%{$keyword}%")
-                            ->orWhere('phone', 'like', "%{$keyword}%");
-                    });
-            });
-        }
-
-        return response()->json([
-            'status' => 'success',
-            'data' => $query->limit(50)->get(),
-        ]);
+        return $this->successResponse([
+            'order' => $order,
+            'wa_log' => $waLog,
+        ], 'Status cucian berhasil diperbarui.');
     }
 
     public function resendWa(Request $request, Order $order): JsonResponse
@@ -217,43 +195,35 @@ class OrderApiController extends Controller
             ? $this->waService->sendCompletedNotification($order)
             : $this->waService->sendReceipt($order);
 
-        return response()->json([
-            'status' => $waLog->status === 'sent' ? 'success' : 'error',
-            'message' => $waLog->status === 'sent'
-                ? 'Pesan WhatsApp berhasil dikirim ulang.'
-                : 'Gagal mengirim ulang WhatsApp: ' . $waLog->error_message,
-            'wa_log' => $waLog,
-        ], $waLog->status === 'sent' ? 200 : 502);
+        if ($waLog->status !== 'sent') {
+            return $this->errorResponse('Gagal mengirim ulang WhatsApp: ' . $waLog->error_message, 502, $waLog);
+        }
+
+        return $this->successResponse($waLog, 'Pesan WhatsApp berhasil dikirim ulang.');
     }
 
-    public function services(): JsonResponse
+    public function publicNota(Order $order): JsonResponse
     {
-        $services = LaundryService::where('is_active', true)
-            ->orderBy('service_name')
-            ->get(['id', 'service_name', 'price_per_kg', 'estimated_days']);
+        $order->load(['customer:id,name,phone', 'service:id,service_name,price_per_kg,estimated_days']);
 
-        return response()->json([
-            'status' => 'success',
-            'data' => $services,
-        ]);
-    }
-
-    public function dashboardSummary(): JsonResponse
-    {
-        $today = now()->toDateString();
-        $todayOrders = Order::whereDate('created_at', $today);
-
-        return response()->json([
-            'status' => 'success',
-            'data' => [
-                'today_omzet_paid' => (float) (clone $todayOrders)->where('payment_status', 'paid')->sum('total_price'),
-                'today_cash' => (float) (clone $todayOrders)->where('payment_status', 'paid')->where('payment_method', 'cash')->sum('total_price'),
-                'today_qris' => (float) (clone $todayOrders)->where('payment_status', 'paid')->where('payment_method', 'qris')->sum('total_price'),
-                'total_unpaid_tagihan' => (float) Order::where('payment_status', 'unpaid')->sum('total_price'),
-                'count_queued' => Order::where('laundry_status', 'queued')->count(),
-                'count_processing' => Order::where('laundry_status', 'processing')->count(),
-                'count_completed' => Order::where('laundry_status', 'completed')->count(),
-            ],
-        ]);
+        return $this->successResponse([
+            'id' => $order->id,
+            'invoice_code' => $order->invoice_code,
+            'customer_name' => $order->customer->name,
+            'customer_phone' => $order->customer->phone,
+            'service_name' => $order->service->service_name,
+            'price_per_kg' => (float) $order->service->price_per_kg,
+            'weight_kg' => (float) $order->weight_kg,
+            'total_price' => (float) $order->total_price,
+            'formatted_total' => $this->formatRupiah($order->total_price),
+            'payment_method' => $order->payment_method,
+            'payment_status' => $order->payment_status,
+            'laundry_status' => $order->laundry_status,
+            'estimated_finish_date' => $order->created_at->addDays($order->service->estimated_days)->format('Y-m-d'),
+            'created_at' => $order->created_at->toDateTimeString(),
+            'completed_at' => $order->completed_at?->toDateTimeString(),
+            'picked_up_at' => $order->picked_up_at?->toDateTimeString(),
+            'pdf_url' => url("/nota/{$order->id}/pdf"),
+        ], 'Data nota digital ditemukan.');
     }
 }
