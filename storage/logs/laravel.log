@@ -2055,3 +2055,85 @@
 #47 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
 #48 {main}
 "} 
+[2026-11-30 16:19:59] local.ERROR: syntax error, unexpected token "=>" {"exception":"[object] (ParseError(code: 0): syntax error, unexpected token \"=>\" at C:/Users/User/Documents/CodersFile/Programming/lia-laundry/app/Http/Controllers/Api/v1/AuthApiController.php:50)
+[stacktrace]
+#0 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/composer/ClassLoader.php(427): {closure:Composer/Autoload/ClassLoader::initializeIncludeClosure():575}()
+#1 [internal function]: Composer/Autoload/ClassLoader->loadClass()
+#2 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Route.php(1182): ReflectionClass->__construct()
+#3 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Route.php(1132): Illuminate/Routing/Route->attributeProvidedControllerMiddleware()
+#4 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Route.php(1069): Illuminate/Routing/Route->controllerMiddleware()
+#5 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Router.php(847): Illuminate/Routing/Route->gatherMiddleware()
+#6 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Router.php(829): Illuminate/Routing/Router->gatherRouteMiddleware()
+#7 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Router.php(813): Illuminate/Routing/Router->runRouteWithinStack()
+#8 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Router.php(777): Illuminate/Routing/Router->runRoute()
+#9 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Router.php(766): Illuminate/Routing/Router->dispatchToRoute()
+#10 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate/Routing/Router->dispatch()
+#11 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate/Foundation/Http/Kernel->{closure:Illuminate/Foundation/Http/Kernel::dispatchToRouter():197}()
+#12 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate/Pipeline/Pipeline->{closure:Illuminate/Pipeline/Pipeline::prepareDestination():178}()
+#13 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate/Foundation/Http/Middleware/TransformsRequest->handle()
+#14 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull->handle()
+#15 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate/Pipeline/Pipeline->{closure:{closure:Illuminate/Pipeline/Pipeline::carry():194}:195}()
+#16 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate/Foundation/Http/Middleware/TransformsRequest->handle()
+#17 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate/Foundation/Http/Middleware/TrimStrings->handle()
+#18 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate/Pipeline/Pipeline->{closure:{closure:Illuminate/Pipeline/Pipeline::carry():194}:195}()
+#19 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate/Http/Middleware/ValidatePostSize->handle()
+#20 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate/Pipeline/Pipeline->{closure:{closure:Illuminate/Pipeline/Pipeline::carry():194}:195}()
+#21 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance->handle()
+#22 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(61): Illuminate/Pipeline/Pipeline->{closure:{closure:Illuminate/Pipeline/Pipeline::carry():194}:195}()
+#23 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate/Http/Middleware/HandleCors->handle()
+#24 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate/Pipeline/Pipeline->{closure:{closure:Illuminate/Pipeline/Pipeline::carry():194}:195}()
+#25 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate/Http/Middleware/TrustProxies->handle()
+#26 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate/Pipeline/Pipeline->{closure:{closure:Illuminate/Pipeline/Pipeline::carry():194}:195}()
+#27 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks->handle()
+#28 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(28): Illuminate/Pipeline/Pipeline->{closure:{closure:Illuminate/Pipeline/Pipeline::carry():194}:195}()
+#29 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate/Http/Middleware/ValidatePathEncoding->handle()
+#30 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate/Pipeline/Pipeline->{closure:{closure:Illuminate/Pipeline/Pipeline::carry():194}:195}()
+#31 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate/Pipeline/Pipeline->then()
+#32 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate/Foundation/Http/Kernel->sendRequestThroughRouter()
+#33 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1228): Illuminate/Foundation/Http/Kernel->handle()
+#34 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/public/index.php(20): Illuminate/Foundation/Application->handleRequest()
+#35 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
+#36 {main}
+"} 
+[2026-11-30 16:20:08] local.ERROR: syntax error, unexpected token "=>" {"exception":"[object] (ParseError(code: 0): syntax error, unexpected token \"=>\" at C:/Users/User/Documents/CodersFile/Programming/lia-laundry/app/Http/Controllers/Api/v1/AuthApiController.php:50)
+[stacktrace]
+#0 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/composer/ClassLoader.php(427): {closure:Composer/Autoload/ClassLoader::initializeIncludeClosure():575}()
+#1 [internal function]: Composer/Autoload/ClassLoader->loadClass()
+#2 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Route.php(1247): ReflectionClass->__construct()
+#3 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Route.php(1234): Illuminate/Routing/Route->attributeProvidedControllerMiddlewareExclusions()
+#4 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Route.php(1307): Illuminate/Routing/Route->excludedControllerMiddleware()
+#5 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Routing/Router.php(847): Illuminate/Routing/Route->excludedMiddleware()
+#6 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(307): Illuminate/Routing/Router->gatherRouteMiddleware()
+#7 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(246): Illuminate/Foundation/Http/Kernel->gatherRouteMiddleware()
+#8 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(215): Illuminate/Foundation/Http/Kernel->terminateMiddleware()
+#9 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1230): Illuminate/Foundation/Http/Kernel->terminate()
+#10 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/public/index.php(20): Illuminate/Foundation/Application->handleRequest()
+#11 C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
+#12 {main}
+"} 
+[2026-11-30 16:20:08] local.ERROR: Uncaught ErrorException: Cannot modify header information - headers already sent by (output started at C:\Users\User\Documents\CodersFile\Programming\lia-laundry\vendor\symfony\http-foundation\Response.php:393) in C:\Users\User\Documents\CodersFile\Programming\lia-laundry\vendor\symfony\http-foundation\Response.php:328
+Stack trace:
+#0 C:\Users\User\Documents\CodersFile\Programming\lia-laundry\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(267): Illuminate\Foundation\Bootstrap\HandleExceptions->handleError()
+#1 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->{closure:Illuminate\Foundation\Bootstrap\HandleExceptions::forwardsTo():266}()
+#2 C:\Users\User\Documents\CodersFile\Programming\lia-laundry\vendor\symfony\http-foundation\Response.php(328): header()
+#3 C:\Users\User\Documents\CodersFile\Programming\lia-laundry\vendor\symfony\http-foundation\Response.php(407): Symfony\Component\HttpFoundation\Response->sendHeaders()
+#4 C:\Users\User\Documents\CodersFile\Programming\lia-laundry\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(230): Symfony\Component\HttpFoundation\Response->send()
+#5 C:\Users\User\Documents\CodersFile\Programming\lia-laundry\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(207): Illuminate\Foundation\Bootstrap\HandleExceptions->renderHttpResponse()
+#6 C:\Users\User\Documents\CodersFile\Programming\lia-laundry\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(267): Illuminate\Foundation\Bootstrap\HandleExceptions->handleException()
+#7 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->{closure:Illuminate\Foundation\Bootstrap\HandleExceptions::forwardsTo():266}()
+#8 {main}
+  thrown {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Uncaught ErrorException: Cannot modify header information - headers already sent by (output started at C:\\Users\\User\\Documents\\CodersFile\\Programming\\lia-laundry\\vendor\\symfony\\http-foundation\\Response.php:393) in C:\\Users\\User\\Documents\\CodersFile\\Programming\\lia-laundry\\vendor\\symfony\\http-foundation\\Response.php:328
+Stack trace:
+#0 C:\\Users\\User\\Documents\\CodersFile\\Programming\\lia-laundry\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Bootstrap\\HandleExceptions.php(267): Illuminate\\Foundation\\Bootstrap\\HandleExceptions->handleError()
+#1 [internal function]: Illuminate\\Foundation\\Bootstrap\\HandleExceptions->{closure:Illuminate\\Foundation\\Bootstrap\\HandleExceptions::forwardsTo():266}()
+#2 C:\\Users\\User\\Documents\\CodersFile\\Programming\\lia-laundry\\vendor\\symfony\\http-foundation\\Response.php(328): header()
+#3 C:\\Users\\User\\Documents\\CodersFile\\Programming\\lia-laundry\\vendor\\symfony\\http-foundation\\Response.php(407): Symfony\\Component\\HttpFoundation\\Response->sendHeaders()
+#4 C:\\Users\\User\\Documents\\CodersFile\\Programming\\lia-laundry\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Bootstrap\\HandleExceptions.php(230): Symfony\\Component\\HttpFoundation\\Response->send()
+#5 C:\\Users\\User\\Documents\\CodersFile\\Programming\\lia-laundry\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Bootstrap\\HandleExceptions.php(207): Illuminate\\Foundation\\Bootstrap\\HandleExceptions->renderHttpResponse()
+#6 C:\\Users\\User\\Documents\\CodersFile\\Programming\\lia-laundry\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Bootstrap\\HandleExceptions.php(267): Illuminate\\Foundation\\Bootstrap\\HandleExceptions->handleException()
+#7 [internal function]: Illuminate\\Foundation\\Bootstrap\\HandleExceptions->{closure:Illuminate\\Foundation\\Bootstrap\\HandleExceptions::forwardsTo():266}()
+#8 {main}
+  thrown at C:/Users/User/Documents/CodersFile/Programming/lia-laundry/vendor/symfony/http-foundation/Response.php:328)
+[stacktrace]
+#0 {main}
+"} 
