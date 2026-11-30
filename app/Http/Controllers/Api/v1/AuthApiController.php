@@ -7,9 +7,20 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class AuthApiController extends Controller
 {
+
+    public function showLogin()
+    {
+        if (Auth::check()) {
+            return $this->redirectByRole(Auth::user()->role);
+        }
+
+        return view('auth.login');
+    }
+
     public function login(Request $request): JsonResponse
     {
         $validated = $request->validate([

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Masuk — Lia Laundry')
+@section('title', 'Masuk — Lia Laundry {$query->user()->role}')
 
 @section('content')
     <div class=" mt-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
@@ -9,25 +9,22 @@
             <p class="text-slate-600 mt-1">Silakan masuk menggunakan akun staf atau pemilik</p>
         </div>
 
-        <form action="{{ route('login.post') }}" method="POST" class="space-y-5">
-            @csrf
-
+        <form id="login-form" class="space-y-5">
             <div>
                 <label for="email" class="block font-bold text-slate-800 mb-2">Email</label>
-                <input type="email" name="email" id="email" value="{{ old('email') }}" required
-                    placeholder="contoh: kasir@lialaundry.test"
+                <input type="email" id="email" required placeholder="contoh: kasir@lialaundry.test"
                     class="w-full h-14 px-4 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none text-base">
             </div>
 
             <div>
                 <label for="password" class="block font-bold text-slate-800 mb-2">Kata Sandi</label>
-                <input type="password" name="password" id="password" required placeholder="Masukkan kata sandi"
+                <input type="password" id="password" required placeholder="Masukkan kata sandi"
                     class="w-full h-14 px-4 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none text-base">
             </div>
 
-            <button type="submit"
-                class="w-full min-h-[54px] bg-blue-700 hover:bg-blue-800 text-white font-bold text-lg rounded-xl shadow">
-                MASUK KE APLIKASI
+            <button type="submit" id="btn-submit"
+                class="w-full min-h-13.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-lg rounded-xl shadow">
+                Sign In
             </button>
         </form>
 
@@ -62,3 +59,7 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/auth.js') }}"></script>
+@endpush
