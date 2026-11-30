@@ -34,7 +34,7 @@
     @endauth
 
     <!-- KONTEN UTAMA (Lebar mobile-first max-w-lg di tengah layar) -->
-    <main class="max-w-lg mx-auto px-4 pt-5">
+    <main class="max-w-lg mx-auto px-4 pt-5 h-dvh w-max">
 
         <!-- Notifikasi Sukses Otomatis -->
         @if (session('success'))

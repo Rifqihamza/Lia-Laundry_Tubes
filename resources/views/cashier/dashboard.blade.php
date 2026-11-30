@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kasir — Lia Laundry')
+@section('title', 'Kasir - Lia Laundry')
 
 @section('content')
     <h2 class="text-xl font-bold mb-4">Meja Kasir</h2>
@@ -22,7 +22,7 @@
 @endsection
 
 @section('bottom_nav')
-    <a href="{{ route('kasir.dashboard') }}" class="py-3 font-bold text-blue-700 border-t-4 border-blue-700">Catat Baru</a>
+    <a href="{{ route('cashier.dashboard') }}" class="py-3 font-bold text-blue-700 border-t-4 border-blue-700">Catat Baru</a>
     <a href="#" class="py-3 font-semibold text-slate-600">Siap Diambil</a>
     <a href="#" class="py-3 font-semibold text-slate-600">Riwayat</a>
 @endsection

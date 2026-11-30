@@ -72,8 +72,8 @@ abstract class Controller
 
         return match ($userRole) {
             'admin' => redirect()->route('admin.dashboard'),
-            'kasir' => redirect()->route('kasir.dashboard'),
-            'karyawan' => redirect()->route('karyawan.dashboard'),
+            'cashier' => redirect()->route('cashier.dashboard'),
+            'employee' => redirect()->route('employee.dashboard'),
             default => redirect()->route('login'),
         };
     }

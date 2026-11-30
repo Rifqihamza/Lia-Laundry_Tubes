@@ -16,25 +16,36 @@ class DatabaseSeeder extends Seeder
         $admin = User::create([
             'name' => 'Bu Lia (Pemilik)',
             'email' => 'admin@gmail.com',
-            'password' => Hash::make('adminlaundry5842'),
+            'password' => Hash::make('adminLaundry5842'),
             'role' => 'admin',
             'phone' => '6281211110001',
+            'is_active' => true,
         ]);
 
-        $kasir = User::create([
+        $cashier = User::create([
             'name' => 'Mbak Sari (Kasir)',
             'email' => 'cashier@gmail.com',
             'password' => Hash::make('sarikasir123'),
             'role' => 'cashier',
             'phone' => '6281211110002',
+            'is_active' => true,
+
         ]);
 
-        $karyawan = User::create([
+        $employee = User::create([
             'name' => 'Mas Budi (Cuci)',
             'email' => 'employee@gmail.com',
             'password' => Hash::make('budikaryawan123'),
             'role' => 'employee',
             'phone' => '6281211110003',
+            'is_active' => true,
+
+        ]);
+
+        $customer = Customer::create([
+            'name' => 'Ibu Rina Wahyuni',
+            'phone' => '6281234567890',
+            'notes' => 'Pelanggan tetap komplek depan',
         ]);
 
         $reguler = LaundryService::create([
@@ -55,12 +66,6 @@ class DatabaseSeeder extends Seeder
             'estimated_days' => 1,
         ]);
 
-        $customer = Customer::create([
-            'name' => 'Ibu Rina Wahyuni',
-            'phone' => '6281234567890',
-            'notes' => 'Pelanggan tetap komplek depan',
-        ]);
-
         Order::create([
             'invoice_code' => 'LIA-' . now()->format('Ymd') . '-001',
             'customer_id' => $customer->id,
@@ -70,7 +75,7 @@ class DatabaseSeeder extends Seeder
             'payment_method' => 'cash',
             'payment_status' => 'paid',
             'laundry_status' => 'queued',
-            'confirmed_by' => $kasir->id,
+            'confirmed_by' => $cashier->id,
         ]);
     }
 }

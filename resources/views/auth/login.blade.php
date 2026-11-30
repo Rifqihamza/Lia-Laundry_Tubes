@@ -3,7 +3,7 @@
 @section('title', 'Masuk — Lia Laundry')
 
 @section('content')
-    <div class="mt-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+    <div class=" mt-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
         <div class="text-center mb-6">
             <h1 class="text-2xl font-bold text-slate-900">LIA LAUNDRY</h1>
             <p class="text-slate-600 mt-1">Silakan masuk menggunakan akun staf atau pemilik</p>
@@ -33,10 +33,32 @@
 
         <!-- Info Akun Demo untuk Mempermudah Testing & Presentasi -->
         <div class="mt-6 pt-4 border-t border-slate-200 text-sm text-slate-600 space-y-1">
-            <p class="font-bold text-slate-800">Akun Demo (Sandi: password123):</p>
-            <p>• Admin: <span class="font-mono">admin@lialaundry.test</span></p>
-            <p>• Kasir: <span class="font-mono">kasir@lialaundry.test</span></p>
-            <p>• Karyawan: <span class="font-mono">karyawan@lialaundry.test</span></p>
+            <p class="font-bold text-slate-800">Akun Demo:</p>
+            <div class="px-4 py-2">
+                <div class="font-mono space-y-2">
+                    <span class="flex flex-row items-start justify-start gap-4">
+                        Admin ->
+                        <ul>
+                            <li>Email : admin@gmail.com</li>
+                            <li>Password : adminLaundry5842</li>
+                        </ul>
+                    </span>
+                    <span class="flex flex-row items-start justify-start gap-4">
+                        Cashier ->
+                        <ul>
+                            <li>Email : cashier@gmail.com</li>
+                            <li>Password : sarikasir123</li>
+                        </ul>
+                    </span>
+                    <span class="flex flex-row items-start justify-start gap-4">
+                        Employee ->
+                        <ul>
+                            <li>Email : employee@gmail.com</li>
+                            <li>Password : budikaryawan123</li>
+                        </ul>
+                    </span>
+                </div>
+            </div>
         </div>
     </div>
 @endsection
