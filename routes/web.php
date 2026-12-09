@@ -8,7 +8,11 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Api\V1\AuthApiController;
 use Illuminate\Http\Request;
 
-Route::get('/', fn() => redirect()->route('login'));
+// Show WelcomePage first -> delay 2s -> LoginPage
+Route::get('/', function () {
+    return view('welcome');
+})->name('welcome');
+
 Route::get('/login', [AuthApiController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthApiController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthApiController::class, 'logout'])->middleware('auth')->name('logout');
