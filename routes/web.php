@@ -1,67 +1,68 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Models\Order;
-use App\Models\Customer;
-use App\Models\LaundryService;
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Api\V1\AuthApiController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Web\AdminController;
+use App\Http\Controllers\Web\CashierController;
+use App\Http\Controllers\Web\EmployeeController;
+use App\Models\Order;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Route;
 
-// Show WelcomePage first -> delay 2s -> LoginPage
-Route::get('/', function () {
-    return view('welcome');
-})->name('welcome');
-
+// 1. HALAMAN SAMBUTAN & AUTENTIKASI WEB SESSION
+Route::get('/', fn() => view('welcome'))->name('welcome');
 Route::get('/login', [AuthApiController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthApiController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthApiController::class, 'logout'])->middleware('auth')->name('logout');
 
+// 2. HALAMAN PUBLIK NOTA DIGITAL & STRUK PDF (TANPA LOGIN)
+Route::get('/nota/{order}', function (Order $order) {
+    $order->load(['customer', 'service']);
+    return view('nota.show', compact('order'));
+})->name('nota.show');
+
 Route::get('/nota/{order}/pdf', function (Order $order) {
     $order->load(['customer', 'service']);
-    $pdf = Pdf::loadView('pdf.receipt', compact('order'))
-        ->setPaper('a6', 'portrait');
-
+    $pdf = Pdf::loadView('pdf.receipt', compact('order'))->setPaper('a6', 'portrait');
     return $pdf->stream("Nota-{$order->invoice_code}.pdf");
 })->name('nota.pdf');
 
-Route::get('preview-nota', function (Request $request) {
-    $realId = Order::first()?->id ?? '00000000-0000-0000-0000-000000000000';
-
-    $order = new Order([
-        'invoice_code'   => 'LIA-' . now()->format('Ymd') . '-001',
-        'weight_kg'      => 4.5,
-        'total_price'    => 31500,
-        'payment_method' => $request->query('method', 'cash'),
-        'payment_status' => $request->query('paid', 'paid'),         // ?paid=unpaid atau ?paid=paid
-        'laundry_status' => $request->query('status', 'processing'), // ?status=queued|processing|completed|picked_up
-    ]);
-
-    $order->id = $realId;
-    $order->created_at = now()->subHours(5);
-
-    $order->setRelation('customer', new Customer([
-        'name'  => 'Ibu Rina Wahyuni',
-        'phone' => '6281234567890',
-    ]));
-
-    $order->setRelation('service', new LaundryService([
-        'service_name'   => 'Cuci Setrika Reguler',
-        'price_per_kg'   => 7000,
-        'estimated_days' => 3,
-    ]));
-
-    return view('pdf.show', compact('order'));
-});
-
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', fn() => view('admin.dashboard'))->name('dashboard');
-});
-
+// 3. JALUR KERJA CASHIER
 Route::middleware(['auth', 'role:cashier'])->prefix('cashier')->name('cashier.')->group(function () {
-    Route::get('/dashboard', fn() => view('cashier.dashboard'))->name('dashboard');
+    Route::get('/dashboard', [CashierController::class, 'dashboard'])->name('dashboard');
+    Route::post('/orders', [CashierController::class, 'storeOrder'])->name('orders.store');
+    Route::get('/pickup', [CashierController::class, 'pickup'])->name('pickup');
+    Route::patch('/orders/{order}/pickup', [CashierController::class, 'completePickup'])->name('orders.pickup');
+    Route::get('/history', [CashierController::class, 'history'])->name('history');
+    Route::post('/orders/{order}/resend-wa', [CashierController::class, 'resendWa'])->name('orders.resend-wa');
 });
 
+// 4. JALUR KERJA EMPLOYEE
 Route::middleware(['auth', 'role:employee'])->prefix('employee')->name('employee.')->group(function () {
-    Route::get('/dashboard', fn() => view('employee.dashboard'))->name('dashboard');
+    Route::get('/dashboard', [EmployeeController::class, 'dashboard'])->name('dashboard');
+    Route::patch('/orders/{order}/status', [EmployeeController::class, 'updateStatus'])->name('orders.status');
+});
+
+// 5. JALUR KERJA ADMIN
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::get('/reports', [AdminController::class, 'reports'])->name('reports');
+    Route::get('/reports/export-csv', [AdminController::class, 'exportCsv'])->name('reports.export-csv');
+
+    // CRUD Master Paket Layanan
+    Route::get('/services', [AdminController::class, 'servicesIndex'])->name('services.index');
+    Route::post('/services', [AdminController::class, 'servicesStore'])->name('services.store');
+    Route::put('/services/{service}', [AdminController::class, 'servicesUpdate'])->name('services.update');
+    Route::delete('/services/{service}', [AdminController::class, 'servicesDestroy'])->name('services.destroy');
+
+    // CRUD Master Pelanggan
+    Route::get('/customers', [AdminController::class, 'customersIndex'])->name('customers.index');
+    Route::post('/customers', [AdminController::class, 'customersStore'])->name('customers.store');
+    Route::put('/customers/{customer}', [AdminController::class, 'customersUpdate'])->name('customers.update');
+    Route::delete('/customers/{customer}', [AdminController::class, 'customersDestroy'])->name('customers.destroy');
+
+    // CRUD Master Akun Staf
+    Route::get('/users', [AdminController::class, 'usersIndex'])->name('users.index');
+    Route::post('/users', [AdminController::class, 'usersStore'])->name('users.store');
+    Route::put('/users/{user}', [AdminController::class, 'usersUpdate'])->name('users.update');
+    Route::delete('/users/{user}', [AdminController::class, 'usersDestroy'])->name('users.destroy');
 });
