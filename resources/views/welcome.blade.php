@@ -7,6 +7,30 @@
     <title>{{ config('app.name', 'Laravel') }}</title>
     @fonts
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .animate-fade-in {
+            animation: fadeInOut 5000ms;
+        }
+
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+            }
+
+            25% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+    </style>
 </head>
 
 <body class="h-screen flex items-center justify-center w-full max-w-md mx-auto">
@@ -27,7 +51,7 @@
     <script>
         setTimeout(() => {
             window.location.href = '{{ route('login') }}';
-        }, 3000);
+        }, 4000);
     </script>
 </body>
 
