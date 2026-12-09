@@ -5,17 +5,13 @@ use App\Models\Order;
 use App\Models\Customer;
 use App\Models\LaundryService;
 use Barryvdh\DomPDF\Facade\Pdf;
-use App\Http\Controllers\Api\V1\AuthApiController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 
-// Show WelcomePage first -> delay 2s -> LoginPage
-Route::get('/', function () {
-    return view('welcome');
-})->name('welcome');
-
-Route::get('/login', [AuthApiController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthApiController::class, 'login'])->name('login.post');
-Route::post('/logout', [AuthApiController::class, 'logout'])->middleware('auth')->name('logout');
+Route::get('/', fn() => redirect()->route('login'));
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::get('/nota/{order}/pdf', function (Order $order) {
     $order->load(['customer', 'service']);
@@ -40,6 +36,7 @@ Route::get('preview-nota', function (Request $request) {
     $order->id = $realId;
     $order->created_at = now()->subHours(5);
 
+    // Pasang relasi tiruan di memori (tidak disimpan ke MySQL)
     $order->setRelation('customer', new Customer([
         'name'  => 'Ibu Rina Wahyuni',
         'phone' => '6281234567890',
