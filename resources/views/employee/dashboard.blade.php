@@ -1,26 +1,43 @@
+{{--
+    HALAMAN: Antrean Cucian Karyawan (employee/dashboard.blade.php)
+    PIC FE & UI/UX: Fandy
+    VARIABEL DARI CONTROLLER:
+    - $activeOrders        : Collection Order (status 'queued' & 'processing', tanpa nominal harga)
+    - $completedTodayCount : int
+    ACTION FORM WAJIB:
+    - Form PATCH {{ route('employee.orders.status', $order->id) }} + @csrf + @method('PATCH')
+    - Input hidden name="laundry_status" ('processing' | 'completed')
+--}}
 @extends('layouts.app')
 
-@section('title', 'Karyawan - Lia Laundry')
+@section('title', 'Antrean Cucian — Karyawan Lia Laundry')
 
 @section('content')
-    <h2 class="text-xl font-bold mb-4">Antrean Cucian (Bagian Cuci)</h2>
+    <h1>Antrean Cucian Aktif</h1>
+    <p>Selesai Hari Ini: <strong>{{ $completedTodayCount }}</strong> cucian</p>
 
-    <div class="bg-white p-5 rounded-2xl border-2 border-blue-600 shadow-sm space-y-3">
-        <span class="inline-block bg-blue-100 text-blue-900 font-bold px-3 py-1 rounded-lg text-sm">
-            SEDANG DICUCI
-        </span>
-        <h3 class="text-xl font-bold">Ibu Rina Wahyuni</h3>
-        <p class="text-lg font-semibold text-blue-700">Cuci Setrika Reguler — 4.5 Kg</p>
+    @forelse ($activeOrders as $order)
+        <article>
+            <p>No. Nota: <strong>{{ $order->invoice_code }}</strong></p>
+            <h2>{{ $order->customer->name }}</h2>
+            <p>Layanan: {{ $order->service->service_name }}</p>
+            <p>Berat: <strong>{{ $order->weight_kg }} Kg</strong> (Estimasi {{ $order->service->estimated_days }} Hari)</p>
+            <p>Status: {{ $order->laundry_status === 'queued' ? 'MENUNGGU DICUCI' : 'SEDANG DICUCI' }}</p>
 
-        <button type="button" class="w-full min-h-[54px] bg-blue-700 text-white font-bold rounded-xl">
-            CUCIAN SELESAI (KIRIM WA)
-        </button>
-    </div>
-@endsection
+            <form action="{{ route('employee.orders.status', $order->id) }}" method="POST">
+                @csrf
+                @method('PATCH')
 
-@section('bottom_nav')
-    <a href="{{ route('employee.dashboard') }}" class="py-3 font-bold text-blue-700 border-t-4 border-blue-700">Perlu
-        Dicuci</a>
-    <a href="#" class="py-3 font-semibold text-slate-600">Sudah Selesai</a>
-    <span class="py-3 text-slate-300">-</span>
+                @if ($order->laundry_status === 'queued')
+                    <input type="hidden" name="laundry_status" value="processing">
+                    <button type="submit">MULAI CUCI PAKAIAN</button>
+                @else
+                    <input type="hidden" name="laundry_status" value="completed">
+                    <button type="submit">CUCIAN SELESAI (KIRIM WA)</button>
+                @endif
+            </form>
+        </article>
+    @empty
+        <p>Semua antrean cucian sudah selesai dikerjakan.</p>
+    @endforelse
 @endsection
