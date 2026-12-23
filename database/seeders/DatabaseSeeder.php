@@ -14,18 +14,18 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $admin = User::create([
-            'name' => 'Bu Lia (Pemilik)',
+            'name' => 'Admin Owner Account',
             'email' => 'admin@gmail.com',
-            'password' => Hash::make('adminLaundry5842'),
+            'password' => Hash::make('admin12345'),
             'role' => 'admin',
             'phone' => '6281211110001',
             'is_active' => true,
         ]);
 
         $cashier = User::create([
-            'name' => 'Mbak Sari (Kasir)',
+            'name' => 'Cashier Account',
             'email' => 'cashier@gmail.com',
-            'password' => Hash::make('sarikasir123'),
+            'password' => Hash::make('kasir123'),
             'role' => 'cashier',
             'phone' => '6281211110002',
             'is_active' => true,
@@ -33,9 +33,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $employee = User::create([
-            'name' => 'Mas Budi (Cuci)',
+            'name' => 'Employee Account',
             'email' => 'employee@gmail.com',
-            'password' => Hash::make('budikaryawan123'),
+            'password' => Hash::make('karyawan123'),
             'role' => 'employee',
             'phone' => '6281211110003',
             'is_active' => true,
@@ -43,8 +43,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $customer = Customer::create([
-            'name' => 'Ibu Rina Wahyuni',
-            'phone' => '6281234567890',
+            'name' => 'Pak Fandy Achmad Firdaus',
+            'phone' => '6281287716278',
             'notes' => 'Pelanggan tetap komplek depan',
         ]);
 

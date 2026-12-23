@@ -47,27 +47,39 @@ class WaService
     /**
      * Eksekutor pengiriman pesan dengan mekanisme Anti-Stuck (try-catch)
      */
+
     private function dispatchMessage(Order $order, string $type, string $message): WaLogs
     {
-        $phone = $order->customer->phone;
-        $token = env('WA_API_TOKEN'); // Kosongkan saat demo offline/lokal
+        $rawPhone = $order->customer->phone ?? '';
+        $phone = preg_replace('/\D+/', '', $rawPhone); // Sisakan angka saja
+        $token = config('services.fonnte.token');
 
         try {
             if (!empty($token)) {
-                // Contoh integrasi ke Fonnte / WA Gateway sejenis
                 $response = Http::withHeaders([
                     'Authorization' => $token,
-                ])->timeout(5)->post('https://api.fonnte.com/send', [
-                    'target' => $phone,
-                    'message' => $message,
-                ]);
+                ])
+                    ->asForm()
+                    ->timeout(15)
+                    ->post('https://api.fonnte.com/send', [
+                        'target' => $phone,
+                        'message' => $message,
+                        'countryCode' => '62',
+                    ]);
 
-                if (!$response->successful()) {
-                    throw new \Exception('Gateway merespons gagal: ' . $response->status());
+                $body = $response->json() ?? [];
+                $apiStatus = $body['status'] ?? $body['Status'] ?? false;
+                $isApiOk = filter_var($apiStatus, FILTER_VALIDATE_BOOLEAN);
+
+                if (!$response->successful() || !$isApiOk) {
+                    $reason = $body['reason']
+                        ?? $body['detail']
+                        ?? ('HTTP ' . $response->status() . ' - ' . $response->body());
+
+                    throw new \Exception('Gateway menolak pengiriman: ' . $reason);
                 }
             }
 
-            // Jika token kosong (mode demo tugas besar) atau API sukses:
             return WaLogs::create([
                 'order_id' => $order->id,
                 'message_type' => $type,
@@ -76,7 +88,6 @@ class WaService
                 'sent_at' => now(),
             ]);
         } catch (\Exception $e) {
-            // Transaksi tetap aman, kegagalan dicatat agar kasir bisa klik 'Kirim Ulang WA'
             return WaLogs::create([
                 'order_id' => $order->id,
                 'message_type' => $type,

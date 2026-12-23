@@ -14,8 +14,6 @@
 @section('title', 'Catat Order Baru — Kasir Lia Laundry')
 
 @section('content')
-    @include('fandy.judul', ['area' => 'Area Kasir', 'judul' => 'Catat Order Baru'])
-
     <form action="{{ route('cashier.orders.store') }}" method="POST" id="form-order" class="space-y-4">
         @csrf
 
@@ -131,8 +129,6 @@
             Order &amp; Kirim Nota WA</button>
     </form>
 
-    @include('fandy.ui')
-
     <script>
         (function() {
             const form = document.getElementById('form-order');
@@ -176,8 +172,4 @@
             perbarui();
         })();
     </script>
-@endsection
-
-@section('bottom_nav')
-    @include('fandy.nav-kasir')
 @endsection

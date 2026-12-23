@@ -15,7 +15,7 @@
 
         {{-- Header Ringkasan --}}
         <div class="bg-pink-700 text-white rounded-xl p-5 shadow-sm">
-            <h1 class="text-2xl font-bold tracking-tight">Overview Owner</h1>
+            <h1 class="text-2xl font-bold tracking-tight">Ringkasan Pemilik</h1>
             <p class="text-base text-pink-100 mt-1">
                 Data operasional tanggal <strong>{{ $targetDate }}</strong>
             </p>
@@ -37,9 +37,9 @@
                         Rp {{ number_format((float) ($summary['omzet_cash'] ?? 0), 0, ',', '.') }}
                     </p>
                 </div>
-                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
-                    <p class="text-sm font-semibold text-blue-800">QRIS</p>
-                    <p class="text-lg font-bold text-blue-900 mt-0.5">
+                <div class="bg-pink-50 border border-pink-200 rounded-xl p-3">
+                    <p class="text-sm font-semibold text-pink-800">QRIS</p>
+                    <p class="text-lg font-bold text-pink-900 mt-0.5">
                         Rp {{ number_format((float) ($summary['omzet_qris'] ?? 0), 0, ',', '.') }}
                     </p>
                 </div>
@@ -47,12 +47,12 @@
         </div>
 
         {{-- Kartu Piutang (Belum Lunas) --}}
-        <div class="bg-white rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div class="bg-white rounded-2xl border border-red-200 shadow-sm p-4 flex items-center justify-between gap-3">
             <div>
                 <p class="text-base font-bold text-red-900">Belum Lunas</p>
                 <p class="text-sm text-red-700">Tagihan bayar saat ambil</p>
             </div>
-            <p class="text-2xl font-bold text-red-700 text-right">
+            <p class="text-2xl font-bold text-red-700 text-right whitespace-nowrap shrink-0">
                 Rp {{ number_format((float) ($summary['total_unpaid_piutang'] ?? 0), 0, ',', '.') }}
             </p>
         </div>
@@ -76,15 +76,15 @@
         {{-- Pintasan Kelola 3 Data Master --}}
         <nav aria-label="Menu Data Master" class="grid grid-cols-3 gap-2">
             <a href="{{ route('admin.services.index') }}"
-                class="px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
+                class="min-h-[54px] px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
                 Layanan
             </a>
             <a href="{{ route('admin.customers.index') }}"
-                class="px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
+                class="min-h-[54px] px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
                 Pelanggan
             </a>
             <a href="{{ route('admin.users.index') }}"
-                class="px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
+                class="min-h-[54px] px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
                 Akun Staf
             </a>
         </nav>
@@ -94,7 +94,7 @@
             class="bg-white rounded-2xl border border-pink-200 p-4 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
                 <h2 class="text-lg font-bold text-zinc-900">Cari & Filter Transaksi</h2>
-                @if ($search || $paymentStatus || $sort !== 'latest')
+                @if ($search || $paymentStatus || ($sort && $sort !== 'latest'))
                     <a href="{{ route('admin.dashboard', ['date' => $targetDate]) }}"
                         class="text-sm font-semibold text-pink-700 underline">
                         Reset
@@ -180,7 +180,9 @@
                     $paymentBadge = $isPaid
                         ? 'bg-green-100 text-green-800 border-green-300'
                         : 'bg-red-100 text-red-800 border-red-300';
-                    $paymentLabel = $isPaid ? 'Lunas (' . strtoupper($order->payment_method) . ')' : 'Belum Lunas';
+                    $paymentLabel = $isPaid
+                        ? 'Lunas' . ($order->payment_method ? ' (' . strtoupper($order->payment_method) . ')' : '')
+                        : 'Belum Lunas';
                 @endphp
 
                 <article
@@ -194,17 +196,17 @@
 
                     <div>
                         <h3 class="text-xl font-bold text-zinc-900 leading-snug">
-                            {{ $order->customer->name ?? '-' }}
+                            {{ $order->customer?->name ?? '-' }}
                         </h3>
                         <p class="text-base text-zinc-700 mt-0.5">
-                            {{ $order->service->service_name ?? '-' }} &bull;
-                            {{ number_format((float) $order->weight_kg, 2) }} Kg
+                            {{ $order->service?->service_name ?? '-' }} &bull;
+                            {{ number_format((float) ($order->weight_kg ?? 0), 2) }} Kg
                         </p>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-pink-100">
                         <p class="text-2xl font-bold text-zinc-900">
-                            Rp {{ number_format((float) $order->total_price, 0, ',', '.') }}
+                            Rp {{ number_format((float) ($order->total_price ?? 0), 0, ',', '.') }}
                         </p>
 
                         <div class="flex flex-wrap gap-2">
@@ -225,7 +227,7 @@
             @endforelse
 
             <div class="pt-2 overflow-x-auto">
-                {{ $orders->links() }}
+                {{ $orders->withQueryString()->links() }}
             </div>
         </div>
 

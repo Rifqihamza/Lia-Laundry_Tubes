@@ -15,11 +15,6 @@
 @section('title', 'Antrean Cucian — Karyawan Lia Laundry')
 
 @section('content')
-    @include('fandy.judul', [
-        'area' => 'Area Karyawan',
-        'judul' => $tab === 'selesai' ? 'Selesai Hari Ini' : 'Perlu Dicuci',
-    ])
-
     @if ($tab === 'selesai')
         <p class="mb-3 font-semibold text-pink-700">{{ $completedTodayCount }} order selesai,
             {{ (float) $completedToday->sum('weight_kg') }} kg</p>
@@ -74,7 +69,7 @@
                         @method('PATCH')
                         <input type="hidden" name="laundry_status" value="{{ $menunggu ? 'processing' : 'completed' }}">
                         <button type="submit"
-                            class="{{ $menunggu ? 'w-full min-h-13.5 rounded-2xl border border-pink-200 bg-white text-pink-700 font-semibold disabled:opacity-60' : 'w-full min-h-13.5 rounded-2xl bg-linear-to-r from-pink-600 to-pink-700 text-white font-semibold disabled:opacity-60' }}">{{ $menunggu ? 'Mulai Cuci' : 'Cucian Selesai' }}</button>
+                            class="{{ $menunggu ? 'w-full px-4 py-2 rounded-2xl border border-pink-200 bg-white text-pink-700 hover:bg-pink-500 hover:text-white duration-300 font-semibold disabled:opacity-60' : 'w-full px-4 py-2 rounded-xl border border-pink-500 bg-pink-500 text-white hover:bg-white hover:text-pink-500 duration-300 font-semibold disabled:opacity-60' }}">{{ $menunggu ? 'Mulai Cuci' : 'Cucian Selesai' }}</button>
                     </form>
                 </article>
             @empty
@@ -85,7 +80,6 @@
         </div>
     @endif
 
-    @include('fandy.ui')
 @endsection
 
 @section('bottom_nav')

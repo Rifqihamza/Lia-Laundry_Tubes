@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class LaundryService extends Model
 {
@@ -15,4 +16,9 @@ class LaundryService extends Model
         'price_per_kg' => 'decimal:2',
         'is_active' => 'boolean',
     ];
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class, 'service_id');
+    }
 }

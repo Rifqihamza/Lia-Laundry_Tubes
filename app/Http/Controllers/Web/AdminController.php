@@ -23,7 +23,7 @@ class AdminController extends Controller
 
         $summary = $reportService->getDailySummary($targetDate);
 
-        $orders = Order::with(['customer', 'service', 'kasir'])
+        $orders = Order::with(['customer', 'service', 'cashier'])
             ->when($search, function ($query) use ($search) {
                 $query->where('invoice_code', 'like', "%{$search}%")
                     ->orWhereHas('customer', function ($q) use ($search) {

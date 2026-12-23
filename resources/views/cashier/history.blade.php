@@ -13,7 +13,6 @@
 @section('title', 'Riwayat Transaksi — Kasir Lia Laundry')
 
 @section('content')
-    @include('fandy.judul', ['area' => 'Area Kasir', 'judul' => 'Riwayat'])
 
     <form action="{{ route('cashier.history') }}" method="GET" class="space-y-2 mb-4">
         <input type="search" name="q" value="{{ $search }}" placeholder="Cari nota, nama, atau HP"
@@ -68,14 +67,14 @@
 
                 <div class="grid grid-cols-2 gap-2">
                     <a href="{{ route('nota.show', $order->id) }}" target="_blank" rel="noopener"
-                        class="w-full min-h-13.5 rounded-2xl border border-pink-200 bg-white text-pink-700 font-semibold disabled:opacity-60 flex items-center justify-center">Lihat
+                        class="w-full rounded-2xl border border-pink-200 bg-white text-pink-700 font-semibold disabled:opacity-60 flex items-center justify-center px-3 py-1">Lihat
                         Nota</a>
                     <form action="{{ route('cashier.orders.resend-wa', $order->id) }}" method="POST"
                         data-judul="Kirim Ulang WA" data-detail="{{ $order->invoice_code }}, {{ $order->customer->name }}"
                         data-pesan="Pesan akan dikirim ke nomor {{ $order->customer->phone }}." data-ya="Ya, Kirim">
                         @csrf
                         <button type="submit"
-                            class="w-full min-h-13.5 rounded-2xl bg-linear-to-r from-pink-600 to-pink-700 text-white font-semibold disabled:opacity-60">Kirim
+                            class="w-full px-4 py-2 rounded-2xl bg-pink-500 text-white font-semibold disabled:opacity-60">Kirim
                             Ulang WA</button>
                     </form>
                 </div>
@@ -107,9 +106,4 @@
         </nav>
     @endif
 
-    @include('fandy.ui')
-@endsection
-
-@section('bottom_nav')
-    @include('fandy.nav-kasir')
 @endsection
