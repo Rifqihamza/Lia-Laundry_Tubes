@@ -8,9 +8,9 @@
 
 @section('content')
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-pink-200">
-        <div class="flex flex-row items-center justify-center gap-6">
+        <div class="flex flex-row items-center justify-center gap-6 mx-auto py-4">
             <img src="/icon.jpeg" alt="Lia Laundry Icon" class="w-20 h-20 rounded-full">
-            <div class="w-full">
+            <div>
                 <h1 class="text-2xl font-bold text-pink-700">LIA LAUNDRY</h1>
                 <p class="text-gray-600">Selamat Datang di Lia Laundry</p>
 
