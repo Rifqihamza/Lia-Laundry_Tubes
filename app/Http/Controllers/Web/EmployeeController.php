@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 
 class EmployeeController extends Controller
 {
-    public function dashboard()
+    public function dashboard(Request $request)
     {
         $activeOrders = Order::with(['customer', 'service'])
             ->whereIn('laundry_status', ['queued', 'processing'])
@@ -18,9 +18,14 @@ class EmployeeController extends Controller
             ->orderBy('created_at')
             ->get();
 
-        $completedTodayCount = Order::whereDate('completed_at', today())->count();
+        $completedToday = Order::with(['customer', 'service'])
+            ->whereDate('completed_at', today())
+            ->latest('completed_at')
+            ->get();
+        $completedTodayCount = $completedToday->count();
+        $tab = $request->query('tab') === 'selesai' ? 'selesai' : 'antrean';
 
-        return view('employee.dashboard', compact('activeOrders', 'completedTodayCount'));
+        return view('employee.dashboard', compact('activeOrders', 'completedToday', 'completedTodayCount', 'tab'));
     }
 
     public function updateStatus(Request $request, Order $order, WaService $waService)
@@ -28,6 +33,12 @@ class EmployeeController extends Controller
         $validated = $request->validate([
             'laundry_status' => 'required|in:processing,completed',
         ]);
+
+        // Urutan wajib: menunggu -> diproses -> selesai (cegah klik ganda / halaman lama)
+        $asal = $validated['laundry_status'] === 'processing' ? 'queued' : 'processing';
+        if ($order->laundry_status !== $asal) {
+            return $this->redirectError('Status order sudah berubah. Muat ulang halaman antrean.');
+        }
 
         $order->laundry_status = $validated['laundry_status'];
         $order->processed_by = Auth::id();
@@ -45,7 +56,8 @@ class EmployeeController extends Controller
             }
             return $this->redirectSuccess(
                 'employee.dashboard',
-                "Cucian {$order->invoice_code} selesai & notifikasi WA pengambilan telah dikirim."
+                "Cucian {$order->invoice_code} selesai & notifikasi WA pengambilan diproses.",
+                ['tab' => 'selesai']
             );
         }
 

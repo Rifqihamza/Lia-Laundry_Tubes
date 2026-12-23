@@ -58,9 +58,7 @@ class CashierController extends Controller
 
             $service = LaundryService::findOrFail($validated['service_id']);
             $weight = (float) $validated['weight_kg'];
-            $totalPrice = method_exists($orderService, 'calculatePrice')
-                ? $orderService->calculatePrice($weight, (float) $service->price_per_kg)
-                : round($weight * (float) $service->price_per_kg, 2);
+            $totalPrice = $orderService->calculatePrice($service->id, $weight)['total_price'];
 
             $invoiceCode = method_exists($orderService, 'generateInvoiceCode')
                 ? $orderService->generateInvoiceCode()
@@ -99,11 +97,14 @@ class CashierController extends Controller
         $orders = Order::with(['customer', 'service'])
             ->where('laundry_status', 'completed')
             ->when($search, function ($query) use ($search) {
-                $query->where('invoice_code', 'like', "%{$search}%")
-                    ->orWhereHas('customer', function ($q) use ($search) {
-                        $q->where('name', 'like', "%{$search}%")
-                            ->orWhere('phone', 'like', "%{$search}%");
-                    });
+                // Dikelompokkan agar pencarian tidak mengabaikan filter status
+                $query->where(function ($group) use ($search) {
+                    $group->where('invoice_code', 'like', "%{$search}%")
+                        ->orWhereHas('customer', function ($q) use ($search) {
+                            $q->where('name', 'like', "%{$search}%")
+                                ->orWhere('phone', 'like', "%{$search}%");
+                        });
+                });
             })
             ->orderBy('completed_at')
             ->get();
@@ -113,6 +114,10 @@ class CashierController extends Controller
 
     public function completePickup(Request $request, Order $order)
     {
+        if ($order->laundry_status !== 'completed') {
+            return $this->redirectError('Order ini belum siap diambil atau sudah diserahkan.');
+        }
+
         if ($order->payment_status === 'unpaid') {
             $validated = $request->validate([
                 'payment_method' => 'required|in:cash,qris',
@@ -141,11 +146,14 @@ class CashierController extends Controller
 
         $orders = Order::with(['customer', 'service', 'waLogs'])
             ->when($search, function ($query) use ($search) {
-                $query->where('invoice_code', 'like', "%{$search}%")
-                    ->orWhereHas('customer', function ($q) use ($search) {
-                        $q->where('name', 'like', "%{$search}%")
-                            ->orWhere('phone', 'like', "%{$search}%");
-                    });
+                // Dikelompokkan agar pencarian tidak mengabaikan filter status
+                $query->where(function ($group) use ($search) {
+                    $group->where('invoice_code', 'like', "%{$search}%")
+                        ->orWhereHas('customer', function ($q) use ($search) {
+                            $q->where('name', 'like', "%{$search}%")
+                                ->orWhere('phone', 'like', "%{$search}%");
+                        });
+                });
             })
             ->when($status, fn($query) => $query->where('laundry_status', $status))
             ->latest()
@@ -160,9 +168,13 @@ class CashierController extends Controller
         $order->load(['customer', 'service']);
 
         if (in_array($order->laundry_status, ['completed', 'picked_up']) && method_exists($waService, 'sendCompletedNotification')) {
-            $waService->sendCompletedNotification($order);
-        } elseif (method_exists($waService, 'sendReceipt')) {
-            $waService->sendReceipt($order);
+            $log = $waService->sendCompletedNotification($order);
+        } else {
+            $log = $waService->sendReceipt($order);
+        }
+
+        if ($log->status === 'failed') {
+            return $this->redirectError("WhatsApp untuk nota {$order->invoice_code} gagal terkirim. Coba lagi.");
         }
 
         return $this->redirectSuccess(
