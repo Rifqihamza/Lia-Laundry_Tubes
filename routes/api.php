@@ -27,7 +27,7 @@ Route::prefix('v1')->group(function () {
     Route::patch('/orders/{order}/status', [OrderApiController::class, 'updateStatus']);
 
     // Cashier and Admin Only - Input Order, Customer, Calculate, Resend to Whatsapp
-    Route::middleware('role:admin,kasir')->group(function () {
+    Route::middleware('role:admin,cashier')->group(function () {
         Route::post('/orders/calculate', [OrderApiController::class, 'calculate']);
         Route::post('/orders', [OrderApiController::class, 'store']);
         Route::post('/orders/{order}/resend-wa', [OrderApiController::class, 'resendWa']);

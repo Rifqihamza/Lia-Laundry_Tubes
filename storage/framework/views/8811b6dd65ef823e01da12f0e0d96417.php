@@ -1,126 +1,196 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <title>Nota <?php echo e($order->invoice_code); ?></title>
     <style>
+        @page {
+            margin: 14pt;
+        }
+
         body {
-            font-family: sans-serif;
-            font-size: 13px;
-            color: #111827;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 9.5pt;
+            color: #18181B;
             margin: 0;
-            padding: 16px;
+            padding: 0;
         }
+
         .header {
+            background-color: #EC4899;
+            color: #FFFFFF;
             text-align: center;
-            border-bottom: 2px dashed #374151;
-            padding-bottom: 10px;
-            margin-bottom: 12px;
+            padding: 14pt 10pt;
+            border-radius: 10pt;
+            margin-bottom: 12pt;
         }
+
         .header h1 {
-            font-size: 20px;
-            margin: 0 0 4px 0;
-            letter-spacing: 1px;
-        }
-        .header p {
-            margin: 0;
-            font-size: 11px;
-            color: #4B5563;
-        }
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
+            font-size: 20pt;
             font-weight: bold;
-            font-size: 12px;
-            border-radius: 4px;
-            margin-top: 8px;
+            margin: 0 0 4pt 0;
+            letter-spacing: 0.5pt;
         }
-        .paid { background-color: #DCFCE7; color: #166534; }
-        .unpaid { background-color: #FEE2E2; color: #991B1B; }
+
+        .header .invoice {
+            font-size: 10pt;
+            margin: 0 0 3pt 0;
+            letter-spacing: 0.4pt;
+        }
+
+        .header .date {
+            font-size: 8pt;
+            color: #F9C8E0;
+            margin: 0;
+        }
+
+        .status-box {
+            border-bottom: 1.5pt dashed #EC4899;
+            border-top: 1.5pt dashed #EC4899;
+            padding: 10pt 10pt 10pt 10pt;
+            margin: 10pt;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 12px;
         }
-        td {
-            padding: 5px 0;
+
+        .status-table td {
+            padding: 0;
+            vertical-align: middle;
+        }
+
+        .status-title {
+            font-size: 9.5pt;
+            color: #18181B;
+        }
+
+        .status-value {
+            font-size: 9pt;
+            font-weight: bold;
+            text-align: right;
+            color: #18181B;
+        }
+
+        .detail-table {
+            margin-bottom: 14pt;
+            border-bottom: 1.5pt dashed #EC4899;
+        }
+
+        .detail-table td {
+            padding: 6pt 10pt;
             vertical-align: top;
+            font-size: 9.5pt;
         }
-        .label { color: #4B5563; width: 42%; }
-        .value { font-weight: bold; text-align: right; }
-        .total-box {
-            border-top: 2px dashed #374151;
-            border-bottom: 2px dashed #374151;
-            padding: 10px 0;
-            margin: 10px 0;
+
+        .label {
+            font-weight: bold;
+            color: #18181B;
+            width: 44%;
         }
-        .total-label { font-size: 14px; font-weight: bold; }
-        .total-amount { font-size: 18px; font-weight: bold; text-align: right; }
+
+        .value {
+            text-align: right;
+            color: #18181B;
+            width: 56%;
+        }
+
+        .cta-bar {
+            background-color: #EC4899;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 8pt 10pt;
+            border-radius: 5pt;
+            font-size: 8.5pt;
+            font-weight: bold;
+            letter-spacing: 0.3pt;
+        }
+
         .footer {
             text-align: center;
-            font-size: 11px;
-            color: #4B5563;
-            margin-top: 14px;
+            font-size: 7.5pt;
+            color: #52525B;
+            margin-top: 8pt;
+        }
+
+        .footer p {
+            margin: 2pt 0;
         }
     </style>
 </head>
+
 <body>
     <div class="header">
         <h1>LIA LAUNDRY</h1>
-        <p>Nota Digital Sah (Pengganti Nota Kertas)</p>
-        <div class="badge <?php echo e($order->payment_status === 'paid' ? 'paid' : 'unpaid'); ?>">
-            <?php echo e($order->payment_status === 'paid' ? 'STATUS: LUNAS' : 'STATUS: BAYAR SAAT AMBIL'); ?>
-
-        </div>
+        <p class="invoice">No. Nota: <strong><?php echo e($order->invoice_code); ?></strong></p>
+        <p class="date">Tanggal Masuk: <?php echo e($order->created_at->format('d M Y, H:i')); ?> WIB</p>
     </div>
 
-    <table>
+    <div class="status-box">
+        <table class="status-table">
+            <tr>
+                <td class="status-title">Status Cucian</td>
+                <td class="status-value">
+                    <?php if($order->laundry_status === 'queued'): ?>
+                        MENUNGGU DICUCI
+                    <?php elseif($order->laundry_status === 'processing'): ?>
+                        SEDANG DICUCI &amp; DISETRIKA
+                    <?php elseif($order->laundry_status === 'completed'): ?>
+                        SIAP DIAMBIL DI TOKO
+                    <?php else: ?>
+                        SUDAH DIAMBIL
+                    <?php endif; ?>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <table class="detail-table">
         <tr>
-            <td class="label">No. Nota</td>
-            <td class="value"><?php echo e($order->invoice_code); ?></td>
-        </tr>
-        <tr>
-            <td class="label">Tanggal Masuk</td>
-            <td class="value"><?php echo e($order->created_at->format('d/m/Y H:i')); ?></td>
-        </tr>
-        <tr>
-            <td class="label">Pelanggan</td>
+            <td class="label">Nama Pelanggan</td>
             <td class="value"><?php echo e($order->customer->name); ?></td>
         </tr>
         <tr>
-            <td class="label">No. WhatsApp</td>
+            <td class="label">No. Hp</td>
             <td class="value"><?php echo e($order->customer->phone); ?></td>
         </tr>
         <tr>
             <td class="label">Paket Layanan</td>
-            <td class="value"><?php echo e($order->service->service_name); ?></td>
+            <td class="value"><?php echo e($order->service->service_name); ?> (Estimasi <?php echo e($order->service->estimated_days); ?> Hari)
+            </td>
+        </tr>
+        <tr>
+            <td class="label">Estimasi Selesai</td>
+            <td class="value">
+                <?php echo e($order->created_at->copy()->addDays((int) $order->service->estimated_days)->format('d M Y')); ?></td>
         </tr>
         <tr>
             <td class="label">Berat Timbangan</td>
             <td class="value"><?php echo e(number_format((float) $order->weight_kg, 2)); ?> Kg</td>
         </tr>
         <tr>
-            <td class="label">Estimasi Selesai</td>
-            <td class="value"><?php echo e($order->created_at->addDays($order->service->estimated_days)->format('d/m/Y')); ?> (<?php echo e($order->service->estimated_days); ?> Hari)</td>
+            <td class="label">Total Biaya</td>
+            <td class="value">Rp <?php echo e(number_format((float) $order->total_price, 0, ',', '.')); ?></td>
+        </tr>
+        <tr>
+            <td class="label">Status Pembayaran</td>
+            <td class="value">
+                <?php echo e($order->payment_status === 'paid' ? 'LUNAS (' . strtoupper($order->payment_method) . ')' : 'BELUM LUNAS (Bayar Saat Ambil)'); ?>
+
+            </td>
         </tr>
     </table>
 
-    <div class="total-box">
-        <table>
-            <tr>
-                <td class="total-label">TOTAL BIAYA</td>
-                <td class="total-amount">Rp <?php echo e(number_format((float) $order->total_price, 0, ',', '.')); ?></td>
-            </tr>
-            <tr>
-                <td class="label">Metode Bayar</td>
-                <td class="value"><?php echo e(strtoupper($order->payment_method)); ?></td>
-            </tr>
-        </table>
+    <div class="cta-bar">
+        SIMPAN NOTA DIGITAL INI UNTUK PENGAMBILAN
     </div>
 
     <div class="footer">
-        <p>Simpan nota digital ini untuk ditunjukkan saat pengambilan pakaian.</p>
         <p>ID Transaksi: <?php echo e($order->id); ?></p>
     </div>
 </body>
-</html><?php /**PATH C:\Users\User\Documents\CodersFile\Programming\lia-laundry\resources\views/pdf/receipt.blade.php ENDPATH**/ ?>
+
+</html>
+<?php /**PATH C:\Users\User\Documents\CodersFile\Programming\lia-laundry\resources\views/pdf/receipt.blade.php ENDPATH**/ ?>
