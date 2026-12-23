@@ -16,7 +16,7 @@ class WaService
         $notaUrl = url("/nota/{$order->id}");
         $statusBayar = $order->payment_status === 'paid' ? 'LUNAS' : 'BAYAR SAAT AMBIL';
 
-        $message = "*LIA LAUNDRY — NOTA DIGITAL*\n"
+        $message = "*LIA LAUNDRY - NOTA DIGITAL*\n"
             . "No. Nota: *{$order->invoice_code}*\n"
             . "Nama: {$order->customer->name}\n"
             . "Layanan: {$order->service->service_name} ({$order->weight_kg} Kg)\n"
@@ -36,7 +36,7 @@ class WaService
             ? "Total tagihan yang perlu dibayar saat ambil: *Rp " . number_format((float) $order->total_price, 0, ',', '.') . "*.\n"
             : "Status pembayaran: *LUNAS*.\n";
 
-        $message = "*LIA LAUNDRY — CUCIAN SELESAI*\n"
+        $message = "*LIA LAUNDRY - CUCIAN SELESAI*\n"
             . "Halo Kak *{$order->customer->name}*, cucian dengan nomor nota *{$order->invoice_code}* sudah selesai dicuci & disetrika.\n"
             . $tagihanInfo . "\n"
             . "Silakan tunjukkan nota digital berikut saat pengambilan:\n{$notaUrl}";

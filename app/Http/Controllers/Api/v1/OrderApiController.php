@@ -1,15 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace App\Http\Controllers\Api\v1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\Order;
-use App\Models\User;
 use App\Services\OrderService;
-use App\Services\WaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Services\WaService;
 
 class OrderApiController extends Controller
 {
@@ -102,8 +101,11 @@ class OrderApiController extends Controller
         );
 
         $cashierId = $validated['confirmed_by']
-            ?? $request->user()?->id
-            ?? User::where('role', 'cashier')->firstOrFail()->id;
+            ?? $request->user()?->id;
+
+        if (empty($cashierId)) {
+            return $this->errorResponse('User tidak terautentikasi.', 401);
+        }
 
         $order = Order::create([
             'invoice_code' => $this->orderService->generateInvoiceCode(),
@@ -196,7 +198,7 @@ class OrderApiController extends Controller
             : $this->waService->sendReceipt($order);
 
         if ($waLog->status !== 'sent') {
-            return $this->errorResponse('Gagal mengirim ulang WhatsApp: ' . $waLog->error_message, 502, $waLog);
+            return $this->errorResponse('Gagal mengirim ulang WhatsApp: ' . ($waLog->error_message ?? ''), 502);
         }
 
         return $this->successResponse($waLog, 'Pesan WhatsApp berhasil dikirim ulang.');

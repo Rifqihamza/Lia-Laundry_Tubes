@@ -50,7 +50,7 @@
         </header>
     @endauth
 
-    <main class="w-full max-w-lg mx-auto min-h-dvh px-4 py-6 mb-6">
+    <main class="w-full max-w-lg mx-auto min-h-dvh px-6 py-3">
 
         @if (session('success'))
             <div role="status"
@@ -73,7 +73,7 @@
         {{-- Judul halaman --}}
         @hasSection('page_title')
             <div
-                class="-mx-4 {{ session('success') || $errors->any() ? '' : '-mt-5' }} mb-4 px-5 pt-5 pb-4 bg-linear-to-b from-pink-50 to-pink-200">
+                class="-mx-4 {{ session('success') || $errors->any() ? '' : '-mt-5' }} mb-4 px-5 pt-5 pb-4 bg-pink-500 text-white">
                 @hasSection('area')
                     <p class="text-sm font-semibold text-pink-700">@yield('area')</p>
                 @endif
@@ -86,7 +86,7 @@
 
     {{-- Bottom navigation (integrasi dari fandy/nav-kasir.blade.php untuk route cashier.*) --}}
     @if (\Illuminate\Support\Facades\View::hasSection('bottom_nav') || request()->routeIs('cashier.*'))
-        <nav class="fixed bottom-0 inset-x-0 bg-white border-t-2 border-pink-200 z-30">
+        <nav class="sticky bottom-0 inset-x-0 bg-white z-30">
             <div class="max-w-lg mx-auto grid grid-cols-3 text-center">
                 @hasSection('bottom_nav')
                     @yield('bottom_nav')

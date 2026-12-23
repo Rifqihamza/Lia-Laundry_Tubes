@@ -4,17 +4,17 @@
      Error validasi tampil otomatis dari layouts/app. Boleh diubah: class Tailwind saja. --}}
 @extends('layouts.app')
 
-@section('title', 'Masuk - Lia Laundry')
+@section('title', 'Login - Lia Laundry')
 
 @section('content')
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-pink-200">
-        <div class="text-center mb-6">
-            <div
-                class="mx-auto mb-3 w-16 h-16 rounded-full bg-pink-700 text-white flex items-center justify-center text-2xl font-bold">
-                L
+        <div class="flex flex-row items-center justify-center gap-6">
+            <img src="/icon.jpeg" alt="Lia Laundry Icon" class="w-20 h-20 rounded-full">
+            <div class="w-full">
+                <h1 class="text-2xl font-bold text-pink-700">LIA LAUNDRY</h1>
+                <p class="text-gray-600">Selamat Datang di Lia Laundry</p>
+
             </div>
-            <h1 class="text-2xl font-bold text-pink-700">LIA LAUNDRY</h1>
-            <p class="text-gray-600 mt-1">Silakan masuk menggunakan akun staf atau pemilik</p>
         </div>
 
         <form action="{{ route('login.post') }}" method="POST" class="space-y-5">
@@ -23,17 +23,17 @@
                 <label for="email" class="block font-bold text-gray-800 mb-2">Email</label>
                 <input type="email" name="email" id="email" value="{{ old('email') }}" required
                     placeholder="cashier@gmail.com"
-                    class="w-full h-14 px-4 rounded-xl border-2 border-pink-400 focus:border-pink-700 focus:outline-none text-base">
+                    class="w-full py-3 px-4 rounded-xl border border-pink-300 focus:border-pink-400 focus:border-2 outline-none">
             </div>
 
             <div>
                 <label for="password" class="block font-bold text-gray-800 mb-2">Kata Sandi</label>
                 <input type="password" name="password" id="password" required placeholder="Masukkan kata sandi"
-                    class="w-full h-14 px-4 rounded-xl border-2 border-pink-400 focus:border-pink-700 focus:outline-none text-base">
+                    class="w-full py-3 px-4 rounded-xl border border-pink-300 focus:border-pink-400 focus:border-2 outline-none">
             </div>
 
             <button type="submit" id="btn-submit"
-                class="w-full min-h-[54px] bg-pink-700 hover:bg-pink-800 text-white font-bold text-lg rounded-xl shadow">
+                class="w-full px-4 py-2 bg-pink-700 hover:bg-pink-800 text-white font-bold text-lg rounded-xl duration-300">
                 Masuk
             </button>
         </form>
