@@ -1,7 +1,3 @@
-{{-- KONTRAK DATA (auth/login)
-     JANGAN ubah/hapus: form action="{{ route('login.post') }}", method="POST", @csrf,
-     input name="email" & name="password", old('email'), id="btn-submit".
-     Error validasi tampil otomatis dari layouts/app. Boleh diubah: class Tailwind saja. --}}
 @extends('layouts.app')
 
 @section('title', 'Login - Lia Laundry')

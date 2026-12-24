@@ -23,22 +23,22 @@
         {{-- Navigasi 3 Data Master --}}
         <nav aria-label="Menu Data Master" class="grid grid-cols-3 gap-2">
             <a href="{{ route('admin.services.index') }}" aria-current="page"
-                class="min-h-[54px] px-2 py-3 bg-pink-700 text-white font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm">
+                class=" px-2 py-3 bg-pink-700 text-white font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm">
                 Layanan
             </a>
             <a href="{{ route('admin.customers.index') }}"
-                class="min-h-[54px] px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
+                class=" px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
                 Pelanggan
             </a>
             <a href="{{ route('admin.users.index') }}"
-                class="min-h-[54px] px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
+                class=" px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
                 Akun Staf
             </a>
         </nav>
 
         {{-- Baris Tombol Tambah --}}
         <button type="button" id="btn-open-tambah-service"
-            class="w-full min-h-[54px] px-4 bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-base font-bold rounded-xl shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+            class="w-full  px-4 bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-base font-bold rounded-xl shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" />
@@ -54,7 +54,7 @@
             </div>
 
             <div class="overflow-auto">
-                <table class="w-full min-w-[560px] text-left border-collapse">
+                <table class="w-full min-w-140 text-left border-collapse">
                     <thead>
                         <tr class="bg-pink-50 border-b border-pink-200 text-sm font-bold text-pink-900">
                             <th class="px-4 py-3 whitespace-nowrap">Nama Layanan</th>
@@ -86,7 +86,7 @@
                                 <td class="px-4 py-3 whitespace-nowrap">
                                     <div class="flex items-center justify-center gap-2">
                                         <button type="button"
-                                            class="btn-edit-service min-h-[40px] px-3 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-300 font-bold text-sm transition cursor-pointer"
+                                            class="btn-edit-service min-h-10 px-3 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-300 font-bold text-sm transition cursor-pointer"
                                             data-id="{{ $service->id }}"
                                             data-update-url="{{ route('admin.services.update', $service->id) }}"
                                             data-name="{{ $service->service_name }}"
@@ -105,7 +105,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit"
-                                                    class="min-h-[40px] px-3 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-sm transition cursor-pointer">
+                                                    class="min-h-10 px-3 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-sm transition cursor-pointer">
                                                     Nonaktif
                                                 </button>
                                             </form>
@@ -125,7 +125,7 @@
                                                     value="{{ $service->estimated_days }}">
                                                 <input type="hidden" name="is_active" value="1">
                                                 <button type="submit"
-                                                    class="min-h-[40px] px-3 rounded-lg bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 font-bold text-sm transition cursor-pointer">
+                                                    class="min-h-10 px-3 rounded-lg bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 font-bold text-sm transition cursor-pointer">
                                                     Aktifkan
                                                 </button>
                                             </form>
@@ -202,11 +202,11 @@
 
                     <div class="pt-2 space-y-2">
                         <button type="submit"
-                            class="w-full min-h-[54px] bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-base font-bold rounded-xl shadow-sm transition cursor-pointer">
+                            class="w-full  bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-base font-bold rounded-xl shadow-sm transition cursor-pointer">
                             SIMPAN LAYANAN
                         </button>
                         <button type="button" data-close-modal="modal-tambah-service"
-                            class="w-full min-h-[54px] bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 text-base font-bold rounded-xl transition cursor-pointer">
+                            class="w-full  bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 text-base font-bold rounded-xl transition cursor-pointer">
                             Batal
                         </button>
                     </div>
@@ -279,11 +279,11 @@
 
                     <div class="pt-2 space-y-2">
                         <button type="submit"
-                            class="w-full min-h-[54px] bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-base font-bold rounded-xl shadow-sm transition cursor-pointer">
+                            class="w-full  bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-base font-bold rounded-xl shadow-sm transition cursor-pointer">
                             UBAH LAYANAN
                         </button>
                         <button type="button" data-close-modal="modal-edit-service"
-                            class="w-full min-h-[54px] bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 text-base font-bold rounded-xl transition cursor-pointer">
+                            class="w-full  bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 text-base font-bold rounded-xl transition cursor-pointer">
                             Batal
                         </button>
                     </div>
@@ -375,15 +375,15 @@
 
 @section('bottom_nav')
     <a href="{{ route('admin.dashboard') }}"
-        class="flex-1 py-3 px-1 min-h-[56px] flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
+        class="flex-1 py-3 px-1  flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
         Ringkasan
     </a>
     <a href="{{ route('admin.services.index') }}"
-        class="flex-1 py-3 px-1 min-h-[56px] flex items-center justify-center text-center text-base font-bold text-pink-700 bg-pink-50 border-t-4 border-pink-700 leading-tight">
+        class="flex-1 py-3 px-1  flex items-center justify-center text-center text-base font-bold text-pink-700 bg-pink-50 border-t-4 border-pink-700 leading-tight">
         Data Master
     </a>
     <a href="{{ route('admin.reports') }}"
-        class="flex-1 py-3 px-1 min-h-[56px] flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
+        class="flex-1 py-3 px-1  flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
         Laporan
     </a>
 @endsection

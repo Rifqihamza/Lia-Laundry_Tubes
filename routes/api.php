@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\UserApiController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
+
     // Public Endpoint - Login and Digital Receipt Customer
     Route::post('/auth/login', [AuthApiController::class, 'login']);
     Route::get('/public/nota/{order}', [OrderApiController::class, 'publicNota']);

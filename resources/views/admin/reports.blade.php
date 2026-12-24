@@ -52,7 +52,7 @@
             </div>
 
             <button type="submit"
-                class="w-full min-h-[54px] bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-lg font-bold rounded-xl shadow-sm transition cursor-pointer">
+                class="w-full min-h-13.5 bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-lg font-bold rounded-xl shadow-sm transition cursor-pointer">
                 TAMPILKAN LAPORAN
             </button>
         </form>
@@ -78,14 +78,14 @@
 
                 <div class="bg-green-50 border border-green-200 rounded-xl p-3">
                     <p class="text-sm font-semibold text-green-800">Total Lunas</p>
-                    <p class="text-lg font-bold text-green-900 mt-0.5 break-words">
+                    <p class="text-lg font-bold text-green-900 mt-0.5 wrap-break-word">
                         Rp {{ number_format((float) ($report['summary']['total_paid'] ?? 0), 0, ',', '.') }}
                     </p>
                 </div>
 
                 <div class="bg-red-50 border border-red-200 rounded-xl p-3">
                     <p class="text-sm font-semibold text-red-800">Belum Lunas</p>
-                    <p class="text-lg font-bold text-red-900 mt-0.5 break-words">
+                    <p class="text-lg font-bold text-red-900 mt-0.5 wrap-break-word">
                         Rp {{ number_format((float) ($report['summary']['total_unpaid'] ?? 0), 0, ',', '.') }}
                     </p>
                 </div>
@@ -99,7 +99,7 @@
                     'payment_status' => $paymentStatus,
                 ]),
             ) }}"
-                class="w-full min-h-[54px] px-4 py-3 bg-green-700 hover:bg-green-800 active:bg-green-900 text-white text-base font-bold rounded-xl shadow-sm flex items-center justify-center gap-2 text-center transition">
+                class="w-full min-h-13.5 px-4 py-3 bg-green-700 hover:bg-green-800 active:bg-green-900 text-white text-base font-bold rounded-xl shadow-sm flex items-center justify-center gap-2 text-center transition">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -116,7 +116,7 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[680px] text-left border-collapse">
+                <table class="w-full min-w-170 text-left border-collapse">
                     <thead>
                         <tr class="bg-pink-50 border-b border-pink-200 text-sm font-bold text-pink-900">
                             <th class="px-4 py-3 whitespace-nowrap">No. Nota</th>
@@ -176,15 +176,15 @@
 
 @section('bottom_nav')
     <a href="{{ route('admin.dashboard') }}"
-        class="flex-1 py-3 px-1 min-h-[56px] flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
+        class="flex-1 py-3 px-1  flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
         Ringkasan
     </a>
     <a href="{{ route('admin.services.index') }}"
-        class="flex-1 py-3 px-1 min-h-[56px] flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
+        class="flex-1 py-3 px-1  flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
         Data Master
     </a>
     <a href="{{ route('admin.reports') }}"
-        class="flex-1 py-3 px-1 min-h-[56px] flex items-center justify-center text-center text-base font-bold text-pink-700 bg-pink-50 border-t-4 border-pink-700 leading-tight">
+        class="flex-1 py-3 px-1  flex items-center justify-center text-center text-base font-bold text-pink-700 bg-pink-50 border-t-4 border-pink-700 leading-tight">
         Laporan
     </a>
 @endsection

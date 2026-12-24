@@ -76,15 +76,15 @@
         {{-- Pintasan Kelola 3 Data Master --}}
         <nav aria-label="Menu Data Master" class="grid grid-cols-3 gap-2">
             <a href="{{ route('admin.services.index') }}"
-                class="min-h-[54px] px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
+                class=" px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
                 Layanan
             </a>
             <a href="{{ route('admin.customers.index') }}"
-                class="min-h-[54px] px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
+                class=" px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
                 Pelanggan
             </a>
             <a href="{{ route('admin.users.index') }}"
-                class="min-h-[54px] px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
+                class=" px-2 py-3 bg-white border border-pink-200 hover:bg-pink-50 active:bg-pink-100 text-pink-800 font-bold text-base rounded-xl flex items-center justify-center text-center shadow-sm transition">
                 Akun Staf
             </a>
         </nav>
@@ -137,7 +137,7 @@
             </div>
 
             <button type="submit"
-                class="w-full min-h-[54px] bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-lg font-bold rounded-xl shadow-sm transition cursor-pointer">
+                class="w-full  bg-pink-700 hover:bg-pink-800 active:bg-pink-900 text-white text-lg font-bold rounded-xl shadow-sm transition cursor-pointer">
                 TERAPKAN FILTER
             </button>
         </form>
@@ -236,15 +236,15 @@
 
 @section('bottom_nav')
     <a href="{{ route('admin.dashboard') }}"
-        class="flex-1 py-3 px-1 min-h-[56px] flex items-center justify-center text-center text-base font-bold text-pink-700 bg-pink-50 border-t-4 border-pink-700 leading-tight">
+        class="flex-1 py-3 px-1  flex items-center justify-center text-center text-base font-bold text-pink-700 bg-pink-50 border-t-4 border-pink-700 leading-tight">
         Ringkasan
     </a>
     <a href="{{ route('admin.services.index') }}"
-        class="flex-1 py-3 px-1 min-h-[56px] flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
+        class="flex-1 py-3 px-1  flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
         Data Master
     </a>
     <a href="{{ route('admin.reports') }}"
-        class="flex-1 py-3 px-1 min-h-[56px] flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
+        class="flex-1 py-3 px-1  flex items-center justify-center text-center text-base font-semibold text-zinc-600 hover:text-pink-700 hover:bg-pink-50 border-t-4 border-transparent leading-tight">
         Laporan
     </a>
 @endsection
