@@ -15,17 +15,12 @@
 @section('title', 'Antrean Cucian — Karyawan Lia Laundry')
 
 @section('content')
-    @include('fandy.judul', [
-        'area' => 'Area Karyawan',
-        'judul' => $tab === 'selesai' ? 'Selesai Hari Ini' : 'Perlu Dicuci',
-    ])
-
     @if ($tab === 'selesai')
         <p class="mb-3 font-semibold text-pink-700">{{ $completedTodayCount }} order selesai,
             {{ (float) $completedToday->sum('weight_kg') }} kg</p>
         <div class="space-y-3">
             @forelse ($completedToday as $order)
-                <article class="rounded-[20px] border border-pink-200 bg-white p-4 shadow-sm">
+                <article class="rounded-lg border border-pink-200 bg-white p-4 shadow-sm space-y-3">
                     <div class="flex justify-between gap-2 text-sm">
                         <strong class="text-pink-700">{{ $order->invoice_code }}</strong>
                         <span class="text-gray-600">{{ $order->completed_at->timezone('Asia/Jakarta')->format('H:i') }}
@@ -38,7 +33,7 @@
                     </div>
                 </article>
             @empty
-                <div class="rounded-[20px] border border-pink-200 bg-white p-4 shadow-sm text-center py-10">
+                <div class="rounded-lg border border-pink-200 bg-white p-4 shadow-sm text-center py-10">
                     <p class="text-gray-600">Belum ada cucian yang selesai hari ini.</p>
                     <a href="{{ route('employee.dashboard') }}"
                         class="mt-3 inline-block font-semibold text-pink-700 underline p-2">Lihat antrean</a>
@@ -51,7 +46,7 @@
         <div class="space-y-3">
             @forelse ($activeOrders as $order)
                 @php $menunggu = $order->laundry_status === 'queued'; @endphp
-                <article class="rounded-[20px] border border-pink-200 bg-white p-4 shadow-sm">
+                <article class="rounded-lg border border-pink-200 bg-white p-4 shadow-sm space-y-3">
                     <div class="flex justify-between items-center gap-2">
                         <strong class="text-sm text-pink-700">{{ $order->invoice_code }}</strong>
                         <span
@@ -74,18 +69,17 @@
                         @method('PATCH')
                         <input type="hidden" name="laundry_status" value="{{ $menunggu ? 'processing' : 'completed' }}">
                         <button type="submit"
-                            class="{{ $menunggu ? 'w-full min-h-13.5 rounded-2xl border border-pink-200 bg-white text-pink-700 font-semibold disabled:opacity-60' : 'w-full min-h-13.5 rounded-2xl bg-linear-to-r from-pink-600 to-pink-700 text-white font-semibold disabled:opacity-60' }}">{{ $menunggu ? 'Mulai Cuci' : 'Cucian Selesai' }}</button>
+                            class="{{ $menunggu ? 'w-full px-4 py-3 rounded-lg border border-pink-200 bg-white text-pink-700 hover:bg-pink-500 hover:text-white duration-300 font-semibold disabled:opacity-60' : 'w-full px-4 py-2 rounded-lg border border-pink-500 bg-pink-500 text-white hover:bg-white hover:text-pink-500 duration-300 font-semibold disabled:opacity-60' }}">{{ $menunggu ? 'Mulai Cuci' : 'Cucian Selesai' }}</button>
                     </form>
                 </article>
             @empty
-                <div class="rounded-[20px] border border-pink-200 bg-white p-4 shadow-sm text-center py-10">
+                <div class="rounded-lg border border-pink-200 bg-white p-4 shadow-sm text-center py-10">
                     <p class="text-gray-600">Semua antrean cucian sudah selesai dikerjakan.</p>
                 </div>
             @endforelse
         </div>
     @endif
 
-    @include('fandy.ui')
 @endsection
 
 @section('bottom_nav')

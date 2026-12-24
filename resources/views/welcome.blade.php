@@ -7,7 +7,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>{{ config('app.name', 'Lia Laundry') }}</title>
     @fonts
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -42,7 +42,9 @@
     <div class="animate-fade-in py-4 px-6 flex flex-row items-center justify-center w-full max-w-md gap-4">
         {{-- Logo Laundry --}}
         <div class="w-fit">
-            <div class="w-20 h-20 rounded-full bg-pink-700 text-white flex items-center justify-center text-4xl font-bold shadow-md">L</div>
+            <div
+                class="w-20 h-20 rounded-full bg-pink-700 text-white flex items-center justify-center text-4xl font-bold shadow-md">
+                L</div>
         </div>
         {{-- Title Laundry --}}
         <div class="w-full -space-y-0.5">

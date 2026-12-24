@@ -17,10 +17,14 @@
 
 @section('content')
     <section class="mb-6 ">
-        <a href="{{ route('cashier.history') }}">
-            <i class="bi bi-arrow-left"></i>
-            Kembali
-        </a>
+        @auth
+            @if (auth()->user()->role === 'cashier')
+                <a href="{{ route('cashier.history') }}">
+                    <i class="bi bi-arrow-left"></i>
+                    Kembali
+                </a>
+            @endif
+        @endauth
     </section>
     <section class="w-full h-fit flex flex-col space-y-4">
 

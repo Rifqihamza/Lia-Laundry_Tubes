@@ -13,7 +13,6 @@
 @section('title', 'Siap Diambil — Kasir Lia Laundry')
 
 @section('content')
-    @include('fandy.judul', ['area' => 'Area Kasir', 'judul' => 'Siap Diambil'])
 
     <form action="{{ route('cashier.pickup') }}" method="GET" class="flex gap-2 mb-4">
         <input type="search" name="q" value="{{ $search }}" placeholder="Nama, no. HP, atau nota"
@@ -55,7 +54,7 @@
                         </select>
                     @endif
                     <button type="submit"
-                        class="w-full min-h-13.5 rounded-2xl bg-linear-to-r from-pink-600 to-pink-700 text-white font-semibold disabled:opacity-60">{{ $lunas ? 'Sudah Diambil' : 'Sudah Diambil & Lunas' }}</button>
+                        class="w-full px-4 py-2 rounded-2xl bg-pink-500 text-white font-semibold disabled:opacity-60">{{ $lunas ? 'Sudah Diambil' : 'Sudah Diambil & Lunas' }}</button>
                 </form>
             </article>
         @empty
@@ -67,9 +66,4 @@
         @endforelse
     </div>
 
-    @include('fandy.ui')
-@endsection
-
-@section('bottom_nav')
-    @include('fandy.nav-kasir')
 @endsection

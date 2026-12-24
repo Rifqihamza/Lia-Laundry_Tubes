@@ -1,15 +1,13 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1;
+namespace App\Http\Controllers\Api\v1;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthApiController extends Controller
 {
-
     public function showLogin()
     {
         if (Auth::check()) {
@@ -33,6 +31,9 @@ class AuthApiController extends Controller
         if (Auth::attempt($credentials)) {
             if (!Auth::user()->is_active) {
                 Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
                 return $this->redirectError('Akun Anda dinonaktifkan. Hubungi Pemilik.');
             }
 
@@ -42,11 +43,6 @@ class AuthApiController extends Controller
         }
 
         return $this->redirectError('Email atau kata sandi salah.');
-    }
-
-    public function me(Request $request): JsonResponse
-    {
-        return $this->successResponse($request->user(), 'Profile pengguna aktif.');
     }
 
     public function logout(Request $request)

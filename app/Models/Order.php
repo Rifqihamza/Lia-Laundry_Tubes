@@ -41,12 +41,12 @@ class Order extends Model
         return $this->belongsTo(LaundryService::class, 'service_id');
     }
 
-    public function kasir()
+    public function cashier()
     {
         return $this->belongsTo(User::class, 'confirmed_by');
     }
 
-    public function karyawan()
+    public function employee()
     {
         return $this->belongsTo(User::class, 'processed_by');
     }
