@@ -34,7 +34,6 @@ class EmployeeController extends Controller
             'laundry_status' => 'required|in:processing,completed',
         ]);
 
-        // Urutan wajib: menunggu -> diproses -> selesai (cegah klik ganda / halaman lama)
         $asal = $validated['laundry_status'] === 'processing' ? 'queued' : 'processing';
         if ($order->laundry_status !== $asal) {
             return $this->redirectError('Status order sudah berubah. Muat ulang halaman antrean.');

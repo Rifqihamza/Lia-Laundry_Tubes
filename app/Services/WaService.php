@@ -51,7 +51,7 @@ class WaService
     private function dispatchMessage(Order $order, string $type, string $message): WaLogs
     {
         $rawPhone = $order->customer->phone ?? '';
-        $phone = preg_replace('/\D+/', '', $rawPhone); // Sisakan angka saja
+        $phone = preg_replace('/\D+/', '', $rawPhone);
         $token = config('services.fonnte.token');
 
         try {

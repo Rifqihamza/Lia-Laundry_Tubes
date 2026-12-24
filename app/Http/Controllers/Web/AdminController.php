@@ -96,7 +96,6 @@ class AdminController extends Controller
         }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
-    // --- MASTER 1: PAKET LAYANAN (laundry_services) ---
     public function servicesIndex()
     {
         $services = LaundryService::orderByDesc('is_active')->orderBy('service_name')->get();
@@ -141,7 +140,6 @@ class AdminController extends Controller
         return $this->redirectSuccess('admin.services.index', 'Paket layanan berhasil dihapus.');
     }
 
-    // --- MASTER 2: PELANGGAN (customers) ---
     public function customersIndex(Request $request)
     {
         $search = $request->query('q');
@@ -207,7 +205,6 @@ class AdminController extends Controller
         return $this->redirectSuccess('admin.customers.index', 'Data pelanggan berhasil dihapus.');
     }
 
-    // --- MASTER 3: AKUN STAF (users) ---
     public function usersIndex()
     {
         $users = User::orderBy('role')->orderBy('name')->get();

@@ -97,7 +97,7 @@ class CashierController extends Controller
         $orders = Order::with(['customer', 'service'])
             ->where('laundry_status', 'completed')
             ->when($search, function ($query) use ($search) {
-                // Dikelompokkan agar pencarian tidak mengabaikan filter status
+
                 $query->where(function ($group) use ($search) {
                     $group->where('invoice_code', 'like', "%{$search}%")
                         ->orWhereHas('customer', function ($q) use ($search) {
@@ -146,7 +146,7 @@ class CashierController extends Controller
 
         $orders = Order::with(['customer', 'service', 'waLogs'])
             ->when($search, function ($query) use ($search) {
-                // Dikelompokkan agar pencarian tidak mengabaikan filter status
+
                 $query->where(function ($group) use ($search) {
                     $group->where('invoice_code', 'like', "%{$search}%")
                         ->orWhereHas('customer', function ($q) use ($search) {
