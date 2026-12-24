@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $customer = Customer::create([
-            'name' => 'Fandy Achmad Firdaus',
+            'name' => 'Pak Fandy Achmad Firdaus',
             'phone' => '6282112782261',
             'notes' => 'Pelanggan tetap komplek depan',
         ]);
